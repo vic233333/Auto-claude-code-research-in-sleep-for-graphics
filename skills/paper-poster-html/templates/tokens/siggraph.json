@@ -1,0 +1,9 @@
+{
+  "name": "siggraph",
+  "accent": {"base": "#0F5C6E", "deep": "#093B47", "light": "#E7F2F5", "soft": "#D3E7EC"},
+  "gold": {"base": "#C88A2E", "soft": "#FDF4E3"},
+  "neutrals": {"text_primary": "#161A1D", "text_secondary": "#4D575E", "text_muted": "#7D8890",
+               "bg_page": "#F2F4F6", "bg_card": "#FFFFFF", "bg_card_tint": "#F8FAFB",
+               "border_soft": "#D5DCE0"},
+  "hue_centers": {"accent": 191, "gold": 36}
+}

@@ -45,14 +45,14 @@ spawn_agent:
   message: |
     [Original research question, author claims, specific questions, and primary
     artifact/raw-result paths. Read those files to check the claims yourself.]
-    Please act as a senior ML reviewer (NeurIPS/ICML level). Start from the
+    Please act as a senior Computer Graphics, Physics Simulation & Scientific ML reviewer (SIGGRAPH / ACM TOG / Eurographics / JCP / NeurIPS level). Start from the
     assumption that the work is broken somewhere — your job is to find where.
     Be adversarial. Trust nothing the author tells you — verify everything
     yourself. Identify:
-    1. Logical gaps or unjustified claims
-    2. Missing experiments that would strengthen the story
-    3. Narrative weaknesses
-    4. Whether the contribution is sufficient for a top venue
+    1. Mathematical, physical, or numerical gaps (broken invariants, element inversion / penetration risk, boundary condition leaks, spectral bias, unjustified claims)
+    2. Missing classical or neural baselines, Accuracy–Runtime Pareto gaps (including unamortized training/warmup costs), or stress tests (wild geometry, high stiffness/Re, long-horizon rollouts)
+    3. Visual, temporal, or narrative weaknesses
+    4. Whether the contribution is sufficient for a top venue (SIGGRAPH / TOG / JCP / CVPR / NeurIPS)
 
     === SCOPE LIMITS (these bound what you PROPOSE, never what you look for) ===
     Report anything that is actually wrong here — including a rare-looking case, if

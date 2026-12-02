@@ -145,12 +145,12 @@ mcp__codex__codex:
     [paste the experiment scripts]
 
     Check for:
-    1. Does the code correctly implement the method described in the proposal?
-    2. Are all hyperparameters from the plan reflected in the code?
-    3. Are there any logic bugs (wrong loss function, incorrect data split, missing eval)?
-    4. Is the evaluation metric computed correctly?
-    5. **CRITICAL: Does evaluation use the dataset's actual ground truth labels — NOT another model's output as ground truth?** This is a common and severe bug.
-    6. Any potential issues (OOM risk, numerical instability, missing seeds)?
+    1. Does the code correctly implement the continuous equations, boundary conditions, discretization/representation, and solver/training update described in the proposal?
+    2. Are all physical parameters ($E, \nu, \rho, \Delta t, h$, solver `rtol`/`atol`) and hyperparameters from the plan reflected in the code?
+    3. Are there any logic or numerical bugs (wrong sign in stress/gradient/Laplacian, missing quadrature weights/Jacobian $|\det J|$, wrong data split, missing warm-up + `torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()` before wall-clock timing)?
+    4. Is the evaluation metric computed correctly (true relative $L_2$/$H^1$/Chamfer/PSNR solution error, NOT just collocation PDE residual; plus physical invariants like energy $E(t)$, $\det(\mathbf{F})$, penetration)?
+    5. **CRITICAL (No Fake GT & No Inverse Crime): Does evaluation use analytical/MMS exact solutions, real capture GT, or a substantially higher-resolution ($\ge 4\times$) independent reference solver — NEVER another neural model's output or a same-coarse-grid solve as ground truth?**
+    6. Any potential issues (OOM risk, fp32 precision floor saturation, element inversion / CFL blow-up, CPU-vs-GPU baseline hardware mismatch, missing seeds)?
 
     For each issue found, specify: CRITICAL / MAJOR / MINOR and the exact fix.
 

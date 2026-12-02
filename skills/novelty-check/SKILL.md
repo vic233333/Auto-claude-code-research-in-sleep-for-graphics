@@ -45,9 +45,11 @@ For EACH core claim, search using ALL available sources:
    - Try at least 3 different query formulations per claim
    - Include year filters for 2024-2026
 
-2. **Known paper databases**: Check against:
-   - ICLR 2025/2026, NeurIPS 2025, ICML 2025/2026
-   - Recent arXiv preprints (2025-2026)
+2. **Known paper databases & classical prior art**: Check against:
+   - **Computer Graphics & Geometry**: SIGGRAPH / SIGGRAPH Asia, ACM TOG, Eurographics (CGF), SCA, SGP, IEEE TVCG (both 2024–2026 and foundational solver/geometry literature)
+   - **Computational Physics & Numerical Analysis**: JCP, CMAME, SIAM SISC/SINUM (check classical terms such as algebraic multigrid, Krylov recycling, modal/subspace simulation, RBFs, BEM / Walk-on-Spheres, symplectic integrators, MPM, IPC so classical numerical methods are never misidentified as new)
+   - **Vision & Scientific ML**: CVPR / ICCV / ECCV / 3DV, ICLR / NeurIPS / ICML (2024–2026)
+   - Recent arXiv preprints (`cs.GR`, `physics.comp-ph`, `math.NA`, `cs.CV`, `cs.LG`, 2025–2026)
 
 3. **Read abstracts**: For each potentially overlapping paper, WebFetch its abstract and related work section
 

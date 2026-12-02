@@ -1,4 +1,6 @@
-# Auto-claude-code-research-in-sleep (ARIS ⚔️🌙)
+# Auto-claude-code-research-in-sleep for Graphics (ARIS-Graphics ⚔️🌙🎨)
+
+> 🎯 **计算机图形学 · 物理仿真模拟 · 神经场与物理仿真 · 神经数值方法 特化版** —— 面向 **SIGGRAPH / SIGGRAPH Asia / ACM TOG / Eurographics / SCA / SGP / JCP / CMAME / CVPR / NeurIPS** 全流程定制：连续介质与变分/PDE 推导、物理不变量守恒与无翻转/无穿透检验（$\det\mathbf{F}>0, d_{\text{pen}}=0$）、构造解（MMS）收敛阶与 GPU 经典求解器精度–耗时 Pareto 基准评测（`/solver-benchmark`）、首页 `\begin{teaserfigure}` LaTeX 模板，以及补充视频全流程合成与双盲审计（`/supplemental-video`）。
 
 <p align="center">
   <a href="https://huggingface.co/papers/2605.03042">
@@ -148,26 +150,28 @@
 
 <a id="how-to-run"></a>
 
-**基础模式** — 给 ARIS 一个研究方向，全自动：
+**基础模式** — 给 ARIS 一个图形学、物理仿真或神经数值方法方向，全自动推进：
 
 ```
-/research-pipeline "离散扩散语言模型的 factorized gap"
+/idea-discovery-graphics "面向高刚度摩擦接触 IPC 的保结构神经预条件子"
+# 或端到端总流水线：
+/research-pipeline "长时程不可压涡动力学中的无散度神经场与混合时间积分"
 ```
 
-**🔥 精准模式** — 有篇论文想改进？把论文 + 代码给 ARIS：
+**🔥 精准模式** — 有篇论文 + 求解器代码（Taichi / NVIDIA Warp / PyTorch / PolyFEM / Mitsuba）想改进？
 
 ```
-/research-pipeline "改进方法 X" — ref paper: https://arxiv.org/abs/2406.04329, base repo: https://github.com/org/project
+/research-pipeline "消除高频涡结构频谱抹平并降低单场景预热开销" — ref paper: https://arxiv.org/abs/2406.04329, base repo: https://github.com/org/physics-sim
 ```
 
-ARIS 读论文 → 找弱点 → 克隆代码 → 针对*那些*弱点用*那套*代码生成改进方案 → 跑实验 → 写论文。就像跟研究助手说：*"读这篇论文，用这个 repo，找出哪里不行，然后修好它。"*
+ARIS 读论文 → 找物理/数值弱点 → 克隆求解器代码 → 针对*那些*瓶颈在保持物理不变量的前提下生成改进方案 → 跑构造解收敛阶与 3D Pareto 对比实验 → 撰写 SIGGRAPH / TOG / JCP / NeurIPS 论文。就像跟研究助手说：*"读这篇论文，用这个求解器 repo，找出哪里不稳或不够快，然后修好它。"*
 
-> 自由组合：`ref paper` 单独 = "这篇论文哪里能改进？"，`base repo` 单独 = "这个代码能做什么？"，两个都给 = "用*这个*代码改进*这篇*论文。"
+> 自由组合：`ref paper` 单独 = "这篇论文哪里能改进？"，`base repo` 单独 = "这套求解器代码能做什么？"，两个都给 = "用*这套*代码改进*这篇*论文。"
 
-**🛠️ 直接实现一个功能** —— 已经知道要做什么？
+**🛠️ 直接实现一个求解器 / 神经场模块** —— 已经知道要做什么？
 
 ```
-/research-implement-feature "给 decoder 加 KV-cache 复用" — base repo: https://github.com/org/project
+/research-implement-feature "给 Warp 超弹性有限元求解器加入无矩阵 PCG 与神经预条件接口" — base repo: https://github.com/org/physics-sim
 ```
 
 先跑通脊柱，再一次加一个功能，每个带一条可执行检查。需求没说清的决定先写进假设台账再写代码，最后换一个模型家族读原始 diff，专找没申报的假设。它只说"检查过了"，不说"方法有效"。由 [@heroarmor](https://github.com/heroarmor) 贡献。
@@ -362,7 +366,7 @@ ARIS 读论文 → 找弱点 → 克隆代码 → 针对*那些*弱点用*那套
 git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
 bash Auto-claude-code-research-in-sleep/tools/install_aris.sh ~/your-project   # 把 ARIS skill symlink 进 <project>/.claude/skills/
 # （想全局安装？cp -r Auto-claude-code-research-in-sleep/skills/* ~/.claude/skills/）
-# （不需要全部 87 个？--list-groups / --groups X,Y / --skills X —— 见下方"选择性安装"）
+# （不需要全部 90 个？--list-groups / --groups X,Y / --skills X —— 见下方"选择性安装"）
 
 # 可选：Codex mirror 项目级受管安装
 bash Auto-claude-code-research-in-sleep/tools/install_aris_codex.sh ~/your-codex-project
@@ -390,13 +394,16 @@ claude mcp add codex -s user -- python3 "$(pwd)/mcp-servers/codex-exec/server.py
 
 # 3. 在 Claude Code 中使用
 claude
-> /idea-discovery "你的研究方向"              # 工作流 1 — 方向要具体！不要 "NLP"，要 "离散扩散语言模型的 factorized gap"
+> /idea-discovery-graphics "你的物理仿真 / 神经场 / 神经数值方法方向" # 工作流 1 图形学与物理仿真特化版
+> /idea-discovery "你的研究方向"              # 工作流 1 — 通用探索
 > /experiment-bridge                         # 工作流 1.5 — 有计划了？实现 + 部署 + 收结果
+> /solver-benchmark "results/"               # 数值收敛阶(MMS)、物理守恒/翻转检测与经典-神经 Pareto 评测
 > /auto-review-loop "你的论文主题或范围"         # 工作流 2：审稿 → 修复 → 再审，一夜完成
-> /paper-writing "NARRATIVE_REPORT.md"       # 工作流 3：研究叙事 → 精修 PDF
-> /rebuttal "paper/ + reviews" — venue: ICML  # 工作流 4：解析 review → 起草 rebuttal → follow-up
+> /paper-writing "NARRATIVE_REPORT.md" — venue: SIGGRAPH # 工作流 3：研究叙事 → SIGGRAPH/TOG/NeurIPS 精修 PDF
+> /supplemental-video "paper/" — venue: SIGGRAPH # 生成并审计 3–5 分钟 SIGGRAPH/TOG/CVPR 补充视频(MP4)
+> /rebuttal "paper/ + reviews" — venue: SIGGRAPH # 工作流 4：解析 review → 起草 rebuttal → follow-up
 > /resubmit-pipeline "paper/" — venue: NeurIPS  # 工作流 5：把已打磨论文移植到新 venue（纯文本，不跑新实验）
-> /paper-talk "paper/" — venue: ICLR            # 工作流 6：论文 → Beamer + PPTX talk slides + 讲稿 + 评审审计
+> /paper-talk "paper/" — venue: SIGGRAPH        # 工作流 6：论文 → Beamer + PPTX talk slides + 讲稿 + 评审审计
 > /research-pipeline "你的研究方向"            # 全流程：工作流 1 → 1.5 → 2 → 3 端到端
 > /research-wiki init                          # 📚 启用持久化研究记忆（一次性）
 > /meta-optimize                               # 元优化：分析使用记录 → 提出技能改进方案
@@ -408,7 +415,7 @@ claude
 
 > **可选 CLI reviewer：** 完整包可通过 `— reviewer: antigravity` / `grok` 使用 [Antigravity](mcp-servers/antigravity-exec/README.md) 和 [Grok](mcp-servers/grok-exec/README.md)，详见 [backend 契约](skills/shared-references/reviewer-backends.md)。旧 `— reviewer: agy` 仍使用 `gemini-review`。
 
-> 不需要全部 87 个 skill？见下方[选择性安装](#install-skills)按组/按 skill 挑选。
+> 不需要全部 90 个 skill？见下方[选择性安装](#install-skills)按组/按 skill 挑选。
 
 <details>
 <summary><b>📚 Research Wiki（可选）</b> —— 一行 init 启用跨 session 持久记忆；完整说明见 <a href="#-research-wiki--persistent-research-memory">§ Research Wiki</a></summary>
@@ -562,14 +569,14 @@ Codex 基础镜像默认使用新的 Codex reviewer，同家族审阅仍为 `pro
 
 ## 4. ✨ 功能亮点
 
-ARIS 用 **87 个可组合 skill** 覆盖科研全生命周期——文献查新 → idea 发现 → GPU 实验 → 自动 review 循环 → 论文写作 → peer review——配合**跨模型对抗审**（Claude 执行 · GPT-6-Astra xhigh 审 · 可选 **GPT-5.5 Pro** via Oracle）、DBLP/CrossRef 反幻觉引用、持久化 **Research Wiki**、灵活模型后端、human-in-the-loop 检查点，以及可选的飞书 / Zotero / Obsidian / GPU 集成。
+ARIS 用 **90 个可组合 skill** 覆盖图形学、物理仿真、神经场与神经数值方法科研全生命周期——文献查新 → 物理/数值结构锚定的 idea 发现 → GPU 仿真与构造解基准实验 → 自动 review 循环 → SIGGRAPH / TOG / JCP / NeurIPS 论文写作与补充视频生成 → peer review——配合**跨模型对抗审**（Claude 执行 · GPT-6-Astra xhigh 审 · 可选 **GPT-5.5 Pro** via Oracle）、DBLP/CrossRef 反幻觉引用、持久化 **Research Wiki**、灵活模型后端、human-in-the-loop 检查点，以及可选的飞书 / Zotero / Obsidian / GPU 集成。
 
 🔥 *而且这套"广度 / 审 / 记忆"三角能适配任何 agent 的 **ultracode 式深度模式**：广度 pass 适配运行时暴露的能力（Claude Code 原生 ultracode / workflows + Opus 4.8、Codex `spawn_agent`，或纯顺序执行），并按层级干净降级（fan-out → agent spawn → 顺序）。三件事分得很清楚：**广度 · 跨模型对抗审 → 准确性 · research wiki → 记忆性**。无论循环由谁推进，最后都回到同一套跨模型对抗审 + research wiki：**能推进，不能定案**。*
 
 <details>
 <summary><b>完整功能清单</b></summary>
 
-- 📊 **87 个可组合 skill** — 自由混搭，或串联为完整流水线（`/idea-discovery`、`/auto-review-loop`、`/paper-writing`、`/research-pipeline`）。[完整目录 →](docs/SKILLS_CATALOG.md)
+- 📊 **90 个可组合 skill** — 自由混搭，或串联为完整流水线（`/idea-discovery-graphics`、`/solver-benchmark`、`/auto-review-loop`、`/paper-writing`、`/supplemental-video`、`/research-pipeline`）。[完整目录 →](docs/SKILLS_CATALOG.md)
 - 🔍 **文献 & 查新** — 多源论文搜索（**[Zotero](docs/integrations/ZOTERO_CN.md)** + **[Obsidian](docs/integrations/OBSIDIAN_CN.md)** + **本地 PDF** + arXiv/Scholar）+ 跨模型查新验证
 - 💡 **Idea 发现** — 文献调研 → 头脑风暴 8-12 个 idea → 查新 → GPU pilot 实验 → 排名报告
 - 🔄 **自动 review 循环** — 4 轮自主审稿，一夜从 5/10 提升到 7.5/10，自动跑 20+ 组 GPU 实验
@@ -602,7 +609,7 @@ ARIS 用 **87 个可组合 skill** 覆盖科研全生命周期——文献查新
 <a id="skills-catalog"></a>
 <a id="-skills-catalog"></a>
 
-ARIS 现有 **87+ 个 skill**，覆盖文献调研、idea 生成、实验、审计、论文写作、演讲、专利、meta 工具等——完整目录（每个 skill 含 role / category / 依赖）在 **[`docs/SKILLS_CATALOG.md`](docs/SKILLS_CATALOG.md)**，独立成文以保持 README 可扫读。
+ARIS 现有 **90+ 个 skill**，覆盖文献调研、图形学/物理仿真选题、求解器收敛与 Pareto 评测、审计、论文写作、补充视频、演讲、专利、meta 工具等——完整目录（每个 skill 含 role / category / 依赖）在 **[`docs/SKILLS_CATALOG.md`](docs/SKILLS_CATALOG.md)**，独立成文以保持 README 可扫读。
 
 <details>
 <summary><b>常用入口</b> —— 场景 → 入口 skill</summary>
@@ -610,10 +617,13 @@ ARIS 现有 **87+ 个 skill**，覆盖文献调研、idea 生成、实验、审�
 | 场景 | 入口 skill |
 |---|---|
 | 端到端研究（idea → paper） | [`/research-pipeline`](skills/research-pipeline/SKILL.md) |
-| Idea 发现 + 方案精炼 | [`/idea-discovery`](skills/idea-discovery/SKILL.md) |
+| 图形学 / 物理仿真 / 神经场 / 神经数值方法选题 | [`/idea-discovery-graphics`](skills/idea-discovery-graphics/SKILL.md) |
+| 通用 Idea 发现 + 方案精炼 | [`/idea-discovery`](skills/idea-discovery/SKILL.md) |
 | 按计划跑实验 | [`/experiment-bridge`](skills/experiment-bridge/SKILL.md) |
+| 求解器收敛阶(MMS)、物理守恒与 GPU Pareto 评测 | [`/solver-benchmark`](skills/solver-benchmark/SKILL.md) |
 | 自动 review → 修 → 再 review | [`/auto-review-loop`](skills/auto-review-loop/SKILL.md) |
-| 报告 → 打磨 PDF | [`/paper-writing`](skills/paper-writing/SKILL.md) |
+| 报告 → 打磨 SIGGRAPH / TOG / NeurIPS PDF | [`/paper-writing`](skills/paper-writing/SKILL.md) |
+| SIGGRAPH / TOG / CVPR 补充视频 (MP4) | [`/supplemental-video`](skills/supplemental-video/SKILL.md) |
 | 回应审稿意见 | [`/rebuttal`](skills/rebuttal/SKILL.md) |
 | 跨 venue 移植论文 | [`/resubmit-pipeline`](skills/resubmit-pipeline/SKILL.md) |
 | 论文 → 会议演讲 | [`/paper-talk`](skills/paper-talk/SKILL.md) |
@@ -623,7 +633,7 @@ ARIS 现有 **87+ 个 skill**，覆盖文献调研、idea 生成、实验、审�
 
 </details>
 
-→ **[按 category 浏览全部 87 个 skill →](docs/SKILLS_CATALOG.md)**
+→ **[按 category 浏览全部 90 个 skill →](docs/SKILLS_CATALOG.md)**
 
 ---
 

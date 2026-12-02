@@ -110,14 +110,14 @@ Use this decision tree for data-driven figures (inspired by Imbad0202/academic-r
 
 | Data Pattern | Recommended Type | Size |
 |-------------|-----------------|------|
-| X=time/steps, Y=metric | Line plot | 0.48\textwidth |
+| Mesh $h$ / timestep $\Delta t$ refinement | Log-log convergence plot + reference slope triangle ($O(h^2)$) | 0.48\textwidth |
+| Error vs. wall-clock `ms/step` across solvers | Accuracy–Runtime Pareto scatter/curve (log-log) | 0.48\textwidth |
+| Long-horizon rollout ($t \in [0, T]$) | Energy $E(t)$ / momentum / divergence / residual trace | 0.48\textwidth |
+| 2D scalar field / pointwise error $\|u - u^\star\|$ | Shared-colorbar heatmap (`viridis` / `inferno` / `coolwarm`, NEVER `jet`) | 0.48\textwidth |
+| 3D simulation / neural-field gallery + zoom-in crops | Multi-panel figure with synchronized camera & inset callouts | 0.95\textwidth |
 | Methods × 1 metric | Bar chart | 0.48\textwidth |
-| Methods × multiple metrics | Grouped bar / radar | 0.95\textwidth |
-| Two continuous variables | Scatter plot | 0.48\textwidth |
-| Matrix / grid values | Heatmap | 0.48\textwidth |
-| Distribution comparison | Box/violin plot | 0.48\textwidth |
-| Multi-dataset results | Multi-panel (subfigure) | 0.95\textwidth |
-| Prior work comparison | LaTeX table | — |
+| Distribution comparison (e.g. Thingi10K / Chamfer / $\det\mathbf{F}$) | Box/violin/histogram plot | 0.48\textwidth |
+| Scene statistics (DoFs, $\Delta t$, VRAM, fit + `ms/step`) | LaTeX performance breakdown table | — |
 
 ### Step 4: Generate Each Figure
 

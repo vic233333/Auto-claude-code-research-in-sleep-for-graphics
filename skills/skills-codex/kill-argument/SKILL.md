@@ -110,7 +110,7 @@ spawn_agent:
   model: gpt-6-astra
   reasoning_effort: ultra
   message: |
-    You are simulating a hostile NeurIPS / ICLR / ICML reviewer for a paper.
+    You are simulating a hostile SIGGRAPH / ACM TOG / JCP / NeurIPS senior reviewer for a paper.
     This is a kill-argument adversarial check — your task is NOT to give a
     balanced review but to construct the **single strongest argument for
     rejecting this paper**.
@@ -127,21 +127,15 @@ spawn_agent:
     ## Your task
     Construct the single best argument to reject this paper in approximately
     200 words. Your goal is to write the worst-case rejection memo a senior
-    NeurIPS area chair would produce after reading the paper.
+    SIGGRAPH / TOG committee member or NeurIPS / JCP area chair would produce after reading the paper.
 
     Focus on these axes (pick the most damaging combination, do not list all):
-    1. Theorem validity: are central theorems actually proved as stated?
-    2. Assumption-vs-claim mismatch: does the body silently retreat to a
-       narrower object than the title/abstract advertise?
-    3. Missing proof obligations: is a fundamental lemma invoked but not
-       proved (e.g., concentration, generic position, prefactor envelope)
-       that the headline depends on?
-    4. Limit-order ambiguity: are limits in K/n/d/eps composed in a way the
-       paper does not commit to?
-    5. Claim-vs-evidence gap: is the empirical/numerical evidence too narrow
-       to support the breadth of the stated theorem or take-away?
-    6. Scope overclaim: does the title or abstract sell a result substantially
-       broader than what the body proves?
+    1. Classical-solver / Accuracy–Runtime Pareto failure: would a standard GPU/C++ classical solver (IPC, AMG-PCG, MPM, WoS, spectral) beat this in accuracy-time once training/warmup cost or hardware asymmetry is accounted for?
+    2. Physical invariant / discretization / theorem invalidity: are central guarantees (conservation, stability, det(F)>0, collision-free, convergence order, or theorems) unproved, violated by soft penalties, or broken at long rollouts?
+    3. Assumption-vs-claim mismatch: does the body silently retreat to a toy regime (smooth 2D grid, single-scene overfit, linear material, small deformation) while the title/abstract sell general 3D physics?
+    4. Missing proof or numerical obligations: is a key lemma, quadrature/boundary term, or limit order in (h, dt, Re, stiffness, network width) unaddressed?
+    5. Claim-vs-evidence / visual-artifact gap: does empirical or visual evidence miss wild geometry, stiff contact, high-frequency detail, or temporal stability?
+    6. Scope overclaim or disguised classical rediscovery: does neural jargon repackage a standard numerical technique without unlocking a genuinely new capability?
 
     ## Constraints
     - Approximately 200 words total (do NOT exceed 250).

@@ -1,4 +1,6 @@
-# Auto-claude-code-research-in-sleep (ARIS ⚔️🌙)
+# Auto-claude-code-research-in-sleep for Graphics (ARIS-Graphics ⚔️🌙🎨)
+
+> 🎯 **Computer Graphics · Physics-Based Simulation · Neural Fields & Differentiable Physics · Neural Numerical Methods Edition** — deeply adapted for **SIGGRAPH / SIGGRAPH Asia / ACM TOG / Eurographics / SCA / SGP / JCP / CMAME / CVPR / NeurIPS** research workflows: continuous-to-discrete/neural PDE derivations, physical invariants ($\det\mathbf{F}>0$, non-penetration, conservation), MMS convergence & GPU classical-vs-neural Pareto benchmarking (`/solver-benchmark`), Page-1 `\begin{teaserfigure}` LaTeX templates, and submission-ready rollout videos (`/supplemental-video`).
 
 <p align="center">
   <a href="https://huggingface.co/papers/2605.03042">
@@ -177,26 +179,28 @@ Put ARIS workflows in the hands of a persistent team: your main agent coordinate
 
 <a id="how-to-run"></a>
 
-**Basic mode** — give ARIS a research direction, it handles everything:
+**Basic mode** — give ARIS a graphics, simulation, or neural-PDE research direction, it handles everything:
 
 ```
-/research-pipeline "factorized gap in discrete diffusion LMs"
+/idea-discovery-graphics "neural spectral preconditioners for stiff frictional contact in IPC"
+# or full end-to-end pipeline:
+/research-pipeline "divergence-free neural fields for long-horizon incompressible vortex dynamics"
 ```
 
-**🔥 Targeted mode** — got a paper you want to improve? Give ARIS the paper + the code:
+**🔥 Targeted mode** — got a paper + solver repo (Taichi / Warp / PyTorch / PolyFEM / Mitsuba) you want to improve?
 
 ```
-/research-pipeline "improve method X" — ref paper: https://arxiv.org/abs/2406.04329, base repo: https://github.com/org/project
+/research-pipeline "eliminate high-frequency spectral smoothing and reduce per-scene fit time" — ref paper: https://arxiv.org/abs/2406.04329, base repo: https://github.com/org/physics-sim
 ```
 
-ARIS reads the paper → finds its weaknesses → clones the codebase → generates ideas that specifically fix *those* weaknesses with *that* code → runs experiments → writes your paper. Like telling a research assistant: *"read this paper, use this repo, find what's missing, and fix it."*
+ARIS reads the paper → identifies physical/numerical bottlenecks → clones the codebase → generates ideas that fix *those* bottlenecks while respecting invariants → runs MMS & 3D Pareto benchmarks → writes your SIGGRAPH / TOG / JCP / NeurIPS paper. Like telling a research assistant: *"read this paper, use this solver repo, find where it breaks or stalls, and fix it."*
 
 > Mix and match: `ref paper` only = "what can be improved?", `base repo` only = "what can I build with this code?", both = "improve *this* paper using *this* code."
 
-**🛠️ Build a feature** — already know what to build?
+**🛠️ Build a solver / simulation feature** — already know what to build?
 
 ```
-/research-implement-feature "add KV-cache reuse to the decoder" — base repo: https://github.com/org/project
+/research-implement-feature "add matrix-free PCG with Jacobi/neural preconditioning to Warp Neo-Hookean FEM" — base repo: https://github.com/org/physics-sim
 ```
 
 Spine first, then one feature at a time, each with a runnable check. Every choice the request left open is written to an assumption ledger before the code that depends on it, and a different model family then reads the raw diff for the ones that went undeclared. It reports "the checks passed", never "the method works". Contributed by [@heroarmor](https://github.com/heroarmor).
@@ -397,7 +401,7 @@ Two outputs: `PASTE_READY.txt` (exact char count, paste to venue) + `REBUTTAL_DR
 git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
 bash Auto-claude-code-research-in-sleep/tools/install_aris.sh ~/your-project   # symlinks ARIS skills into <project>/.claude/skills/
 # (prefer a global install instead? cp -r Auto-claude-code-research-in-sleep/skills/* ~/.claude/skills/)
-# (don't need all 87? --list-groups / --groups X,Y / --skills X — see "Selective install" below)
+# (don't need all 90? --list-groups / --groups X,Y / --skills X — see "Selective install" below)
 
 # 1b. Update later (when upstream changes)
 cd Auto-claude-code-research-in-sleep && git pull
@@ -430,19 +434,22 @@ claude mcp add codex -s user -- python3 "$(pwd)/mcp-servers/codex-exec/server.py
 
 # 3. Use in Claude Code
 claude
-> /idea-discovery "your research direction"  # Workflow 1 — be specific! not "NLP" but "factorized gap in discrete diffusion LMs"
-> /experiment-bridge                         # Workflow 1.5 — have a plan? implement + deploy + collect results
+> /idea-discovery-graphics "your simulation / neural-field / neural-PDE direction" # W1 Graphics/Physics edition
+> /idea-discovery "your research direction"  # Workflow 1 — general discovery
+> /experiment-bridge                         # Workflow 1.5 — implement + deploy + collect results
+> /solver-benchmark "results/"               # Numerical MMS convergence, physical invariants & GPU Pareto audit
 > /auto-review-loop "your paper topic or scope"  # Workflow 2: review → fix → re-review overnight
-> /paper-writing "NARRATIVE_REPORT.md"       # Workflow 3: narrative → polished PDF
-> /rebuttal "paper/ + reviews" — venue: ICML    # Workflow 4: parse reviews → draft rebuttal → follow-up
+> /paper-writing "NARRATIVE_REPORT.md" — venue: SIGGRAPH  # Workflow 3: narrative → SIGGRAPH/TOG/NeurIPS PDF
+> /supplemental-video "paper/" — venue: SIGGRAPH # Build & audit 3–5 min MP4 rollout supplemental video
+> /rebuttal "paper/ + reviews" — venue: SIGGRAPH # Workflow 4: parse reviews → draft rebuttal → follow-up
 > /resubmit-pipeline "paper/" — venue: NeurIPS  # Workflow 5: port a polished paper to a new venue (text-only, no new experiments)
-> /paper-talk "paper/" — venue: ICLR            # Workflow 6: paper → Beamer + PPTX talk + speaker notes + assurance audits
+> /paper-talk "paper/" — venue: SIGGRAPH        # Workflow 6: paper → Beamer + PPTX talk + speaker notes + assurance audits
 > /research-pipeline "your research direction"  # Full pipeline: Workflow 1 → 1.5 → 2 → 3 end-to-end
 > /research-wiki init                           # 📚 Enable persistent research memory (one-time)
 > /meta-optimize                                # Meta: analyze usage logs → propose skill improvements
 ```
 
-> Don't need all 87 skills? See [Selective install](#install-skills) below for group/skill-level picks.
+> Don't need all 90 skills? See [Selective install](#install-skills) below for group/skill-level picks.
 
 > **Optional Grok CLI bridge:** [`grok-exec`](mcp-servers/grok-exec/README.md) exposes `grok` / `grok-reply` using your existing Grok CLI login, with `grok-4.7` + `xhigh` defaults, persistent sessions, progress and cancellation. It is a separate MCP service; installing it does not change the reviewer routing of existing skills.
 
@@ -608,14 +615,14 @@ See [full setup guide](#setup) for details and [alternative model combinations](
 
 ## 4. ✨ Features
 
-ARIS chains **87 composable skills** across the whole research lifecycle — literature & novelty → idea discovery → GPU experiments → autonomous review loop → paper writing → peer review — with **cross-model adversarial review** (Claude executes · GPT-6-Astra xhigh reviews · optional **GPT-5.5 Pro** via Oracle), anti-hallucination DBLP/CrossRef citations, a persistent **Research Wiki**, flexible model backends, human-in-the-loop checkpoints, and optional Feishu / Zotero / Obsidian / GPU integrations.
+ARIS chains **90 composable skills** across the whole research lifecycle — literature & novelty → idea discovery → GPU simulation & PDE benchmarks → autonomous review loop → SIGGRAPH / TOG / JCP / NeurIPS paper writing + supplemental video → peer review — with **cross-model adversarial review** (Claude executes · GPT-6-Astra xhigh reviews · optional **GPT-5.5 Pro** via Oracle), anti-hallucination DBLP/CrossRef citations, a persistent **Research Wiki**, flexible model backends, human-in-the-loop checkpoints, and optional Feishu / Zotero / Obsidian / GPU integrations.
 
 🔥 *And it scales to any agent's **ultracode-style deep mode** — the breadth/firepower pass adapts to the runtime (Claude Code ultracode + workflows on Opus 4.8, Codex `spawn_agent`, or plain sequential), feeding three roles: **breadth · cross-model review → accuracy · research wiki → memory**. However a loop is driven, it reports to the same cross-model jury + research wiki — **it can drive, never acquit**.*
 
 <details>
 <summary><b>Full feature list</b></summary>
 
-- 📊 **87 composable skills** — mix and match, or chain into full pipelines (`/idea-discovery`, `/auto-review-loop`, `/paper-writing`, `/research-pipeline`). See [full catalog →](docs/SKILLS_CATALOG.md)
+- 📊 **90 composable skills** — mix and match, or chain into full pipelines (`/idea-discovery-graphics`, `/solver-benchmark`, `/auto-review-loop`, `/paper-writing`, `/supplemental-video`, `/research-pipeline`). See [full catalog →](docs/SKILLS_CATALOG.md)
 - 🔍 **Literature & novelty** — multi-source paper search (**[Zotero](docs/integrations/ZOTERO.md)** + **[Obsidian](docs/integrations/OBSIDIAN.md)** + **local PDFs** + arXiv/Scholar) + cross-model novelty verification
 - 💡 **Idea discovery** — literature survey → brainstorm 8-12 ideas → novelty check → GPU pilot experiments → ranked report
 - 🔄 **Auto review loop** — 4-round autonomous review, 5/10 → 7.5/10 overnight with 20+ GPU experiments
@@ -648,7 +655,7 @@ ARIS chains **87 composable skills** across the whole research lifecycle — lit
 <a id="skills-catalog"></a>
 <a id="-skills-catalog"></a>
 
-ARIS ships **87+ skills** across literature, ideation, experiments, audit, writing, talks, patents, and meta-utilities — the full catalog (role / category / requirements per skill) lives in **[`docs/SKILLS_CATALOG.md`](docs/SKILLS_CATALOG.md)** to keep this README scannable.
+ARIS ships **90+ skills** across literature, graphics/simulation ideation, solver benchmarks, audit, writing, supplemental videos, talks, patents, and meta-utilities — the full catalog (role / category / requirements per skill) lives in **[`docs/SKILLS_CATALOG.md`](docs/SKILLS_CATALOG.md)** to keep this README scannable.
 
 <details>
 <summary><b>Start here</b> — common entry points (use case → skill)</summary>
@@ -656,10 +663,13 @@ ARIS ships **87+ skills** across literature, ideation, experiments, audit, writi
 | Use case | Start here |
 |---|---|
 | End-to-end research (idea → paper) | [`/research-pipeline`](skills/research-pipeline/SKILL.md) |
-| Idea discovery + method refinement | [`/idea-discovery`](skills/idea-discovery/SKILL.md) |
+| Graphics / Physics Simulation / Neural-PDE ideation | [`/idea-discovery-graphics`](skills/idea-discovery-graphics/SKILL.md) |
+| General idea discovery + method refinement | [`/idea-discovery`](skills/idea-discovery/SKILL.md) |
 | Run experiments from a plan | [`/experiment-bridge`](skills/experiment-bridge/SKILL.md) |
+| MMS convergence, invariants & GPU Pareto check | [`/solver-benchmark`](skills/solver-benchmark/SKILL.md) |
 | Auto review → fix → re-review | [`/auto-review-loop`](skills/auto-review-loop/SKILL.md) |
-| Narrative → polished PDF | [`/paper-writing`](skills/paper-writing/SKILL.md) |
+| Narrative → polished SIGGRAPH / TOG / NeurIPS PDF | [`/paper-writing`](skills/paper-writing/SKILL.md) |
+| SIGGRAPH / TOG / CVPR supplemental video (MP4) | [`/supplemental-video`](skills/supplemental-video/SKILL.md) |
 | Reply to peer reviews | [`/rebuttal`](skills/rebuttal/SKILL.md) |
 | Port a paper to a new venue | [`/resubmit-pipeline`](skills/resubmit-pipeline/SKILL.md) |
 | Paper → conference talk | [`/paper-talk`](skills/paper-talk/SKILL.md) |
@@ -669,7 +679,7 @@ ARIS ships **87+ skills** across literature, ideation, experiments, audit, writi
 
 </details>
 
-→ **[Browse all 87 skills by category in the full catalog →](docs/SKILLS_CATALOG.md)**
+→ **[Browse all 90 skills by category in the full catalog →](docs/SKILLS_CATALOG.md)**
 
 ---
 

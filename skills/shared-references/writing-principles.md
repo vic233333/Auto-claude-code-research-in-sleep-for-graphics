@@ -139,15 +139,16 @@ Compared with prior methods, we reduce error by 15% and provide the first conver
 
 ### Openings to Delete
 
-If the first sentence could fit almost any ML paper, delete it.
+If the first sentence could fit almost any graphics, simulation, or ML paper, delete it.
 
 For example:
 
-- “Large language models have achieved remarkable success...”
-- “In recent years, deep learning has...”
-- “Neural networks have revolutionized...”
+- “Physics-based simulation plays a vital role in film, games, virtual reality, and robotics...”
+- “Partial differential equations (PDEs) are ubiquitous across science and engineering...”
+- “Neural Radiance Fields and 3D Gaussian Splatting have revolutionized 3D vision...”
+- “Large language models / deep learning have achieved remarkable success...”
 
-The problem is not just that these openings sound stale. They carry **too little information** to help a reviewer judge the paper's specific contribution.
+The problem is not just that these openings sound stale. They carry **too little information** to help a reviewer judge the paper's specific contribution. Enter directly at the concrete physical, numerical, or representation bottleneck (e.g., “Implicit elastodynamics with frictional contact stalls when extreme stiffness ratios ill-condition the Newton–PCG system...”).
 
 ## Introduction Structure
 
@@ -401,24 +402,32 @@ Prefer the following:
 3. keep notation consistent,
 4. define symbols at first use.
 
-### Recommended Notation Habits
+### Recommended Notation Habits (Continuum Mechanics, PDEs & Neural Fields)
 
 ```latex
-% Scalars: lowercase italic
-$x$, $y$, $\alpha$, $\beta$
+% Scalars & fields: lowercase italic (spatial coords bold x, material coords bold X)
+$t$, $\Delta t$, $h$, $\rho$, $\phi(\mathbf{x})$, $\Psi(\mathbf{F})$
 
-% Vectors: lowercase bold
-$\mathbf{x}$, $\mathbf{v}$
+% Vectors & spatial points: lowercase bold
+$\mathbf{x} \in \Omega$, $\mathbf{u}$, $\mathbf{v}$, $\mathbf{n}$
 
-% Matrices: uppercase bold
-$\mathbf{W}$, $\mathbf{X}$
+% Second-order tensors & matrices: uppercase bold (or bold Greek)
+$\mathbf{F} = \nabla_{\mathbf{X}} \boldsymbol{\varphi}$, $\mathbf{P}$, $\boldsymbol{\sigma}$, $\mathbf{A}$, $\mathbf{M}$
 
-% Sets: uppercase calligraphic
-$\mathcal{X}$, $\mathcal{D}$
+% Function spaces, domains & manifolds: calligraphic or upright
+$\Omega \subset \mathbb{R}^d$, $\partial\Omega$, $\mathcal{V} \subset H^1(\Omega)$, $\mathrm{SO}(3)$, $\mathrm{SE}(3)$
 
-% Named functions: roman
-$\mathrm{softmax}$, $\mathrm{ReLU}$
+% Differential & named operators: roman / upright
+$\nabla \cdot \mathbf{u}$, $\nabla \times \boldsymbol{\psi}$, $\Delta u$, $\det(\mathbf{F})$, $\mathrm{tr}(\cdot)$
 ```
+
+### Continuous → Discrete → Neural Separation Rule
+
+In simulation, neural-field, and neural-PDE methods sections, **never mix continuous physics, spatial discretization, and neural training losses in a single muddled subsection**:
+
+1. **Continuous Formulation**: state the PDE, boundary/initial conditions, or variational energy functional and physical invariants in continuous form first.
+2. **Spatial / Neural Representation**: define how the field or geometry is parameterized (FEM/MPM/grid basis vs. SIREN/HashGrid/3DGS/Neural Operator) and whether boundary conditions or constraints (e.g., $\nabla \cdot \mathbf{u} = 0$, $\mathrm{SO}(3)$ invariance) hold **by construction** or via **weak/penalty enforcement**.
+3. **Time Integration / Solver / Optimization**: give the discrete update rule, quadrature scheme, linear/nonlinear solver, or training objective with explicit complexity and memory cost.
 
 ### Common Mathematical Writing Mistakes
 
@@ -431,22 +440,23 @@ For theory papers especially, **intuition and rigor** should coexist.
 
 ## Figure Design
 
-### Why Figure 1 Matters
+### Why Figure 1 (and the Page-1 Teaser) Matters
 
-Figure 1 is often one of the first artifacts a reviewer studies after the abstract.
+In Computer Graphics (SIGGRAPH / ACM TOG / Eurographics / CVPR) and Physics Simulation papers, **the Page-1 Teaser Figure (`\begin{teaserfigure}`) is half the review battle**. Even in ML/PDE venues (NeurIPS / ICLR / JCP), Figure 1 is the first artifact a reviewer studies after the abstract.
 
-It should usually do at least one of the following:
+It should do at least two of the following:
 
-- explain the core system or method idea,
-- show the strongest comparison that justifies the paper,
-- or provide the simplest visual summary of the main claim.
+- showcase a flagship, visually compelling physical phenomenon or complex 3D geometry that prior methods fail on or cannot afford,
+- show a direct visual/numerical comparison (e.g., baseline artifact/blow-up vs. Ours + zoom-in inset + runtime/DoF callout),
+- summarize the core representation or solver pipeline cleanly.
 
-### Design Principles
+### Graphics & Simulation Visual Rules
 
-1. **Figure 1 is crucial**
-2. **captions should be self-contained**
-3. **do not place a decorative title inside the figure**
-4. **plots should use vector graphics whenever possible**
+1. **Teaser + Zoom-in Insets**: pair full-scene renders with zoomed-in callout boxes around contact regions, vortices, thin shells, or sharp creases.
+2. **Shared Colormaps for Error / Physical Fields**: use perceptually uniform colormaps (`viridis`, `inferno`, `coolwarm`) with **one shared colorbar scale** across all compared methods — never `jet` and never per-method auto-scaled colorbars.
+3. **Accuracy–Runtime Pareto & Log–Log Convergence Plots**: use vector PDF output, log-log axes with reference slope triangles ($O(h^2)$, $O(\Delta t^2)$), and report hardware + DoFs directly in the caption.
+4. **Captions should be self-contained**: state the physical setup, DoF/resolution count, $\Delta t$, hardware, and what the reader should notice without needing the main text.
+5. **Do not place a decorative title inside the figure.**
 
 ### Accessibility
 

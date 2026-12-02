@@ -34,13 +34,13 @@ mcp__codex__codex:
   model: gpt-6-astra
   config: {"model_reasoning_effort": "xhigh"}
   prompt: |
-    You are a rigorous ML reviewer planning ablation studies.
+    You are a rigorous Computer Graphics, Physics Simulation & Scientific ML reviewer (SIGGRAPH / ACM TOG / JCP / NeurIPS level) planning ablation studies.
     Given this method and results, design ablations that:
 
-    1. Isolate the contribution of each novel component
-    2. Answer questions reviewers will definitely ask
-    3. Test sensitivity to key hyperparameters
-    4. Compare against natural alternative design choices
+    1. Isolate the contribution of each novel numerical, physical, or neural component
+    2. Answer questions SIGGRAPH / TOG / JCP / NeurIPS reviewers will definitely ask (e.g., hard vs. soft boundary/invariant enforcement, neural representation choice such as SIREN vs. HashGrid vs. classical FEM/grid basis, neural preconditioner/warm-start vs. standalone classical solver)
+    3. Test sensitivity across discretization & physical regimes (mesh/grid resolution $h$, timestep $\Delta t$ / CFL number, material stiffness $E, \nu \to 0.499$, rollout horizon $T$, loss/regularization weights)
+    4. Compare against natural simpler classical or hybrid design choices
 
     Method: [description from project files]
     Components: [list of removable/replaceable components]

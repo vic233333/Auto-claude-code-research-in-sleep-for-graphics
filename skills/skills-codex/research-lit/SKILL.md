@@ -40,19 +40,19 @@ Parse `$ARGUMENTS` for a `— sources:` directive:
 
 Examples:
 ```
-/research-lit "diffusion models"                        → all (default)
-/research-lit "diffusion models" — sources: all         → all
-/research-lit "diffusion models" — sources: zotero      → Zotero only
-/research-lit "diffusion models" — sources: zotero, web → Zotero + web
-/research-lit "diffusion models" — sources: local       → local PDFs only
+/research-lit "neural fields for elastodynamics"        → all (default)
+/research-lit "walk on spheres PDE solver" — sources: all → all
+/research-lit "frictional contact IPC" — sources: zotero → Zotero only
+/research-lit "neural operators Navier-Stokes" — sources: zotero, web → Zotero + web
+/research-lit "differentiable MPM" — sources: local     → local PDFs only
 /research-lit "topic" — sources: obsidian, local, web   → skip Zotero
-/research-lit "topic" — sources: web, semantic-scholar  → web + Semantic Scholar API
+/research-lit "topic" — sources: web, semantic-scholar  → web + Semantic Scholar API (ACM TOG / SIGGRAPH / CGF / JCP / IEEE)
 /research-lit "topic" — sources: deepxiv                → DeepXiv only
 /research-lit "topic" — sources: all, deepxiv           → default sources + DeepXiv
 /research-lit "topic" — sources: all, semantic-scholar  → default sources + Semantic Scholar API
-/research-lit "topic" — sources: exa                    → Exa only (broad web + content extraction)
+/research-lit "topic" — sources: exa                    → Exa only (project pages + code + blogs + papers)
 /research-lit "topic" — sources: all, exa               → default sources + Exa web search
-/research-lit "topic" — sources: gemini                 → Gemini only (AI-powered broad discovery)
+/research-lit "topic" — sources: gemini                 → Gemini only (AI-powered broad discovery across graphics & numerical aliases)
 /research-lit "topic" — sources: all, gemini            → default sources + Gemini discovery
 /research-lit "topic" — sources: openalex               → OpenAlex only (open citation graph + institutions)
 /research-lit "topic" — sources: all, openalex          → default sources + OpenAlex citation graph

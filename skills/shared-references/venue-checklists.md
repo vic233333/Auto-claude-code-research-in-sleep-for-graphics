@@ -1,4 +1,4 @@
-# Venue Checklists for ICLR, NeurIPS, ICML, and IEEE
+# Venue Checklists for SIGGRAPH / ACM TOG, Eurographics, JCP / CMAME, CVPR, NeurIPS, ICLR, ICML, and IEEE
 
 Use this reference near the end of `paper-plan` and during the final checks in `paper-write`.
 
@@ -8,107 +8,110 @@ Use this reference near the end of `paper-plan` and during the final checks in `
 - Read again before locking the outline.
 - Read again during final submission-readiness checks.
 
-## Universal Requirements
+## Universal Requirements (Graphics, Simulation & AI4Science)
 
-Across these venues, the following are usually expected:
+Across graphics, computational physics, and ML venues, the following are expected:
 
-- anonymous submission unless preparing a camera-ready version,
-- references and appendices outside the main page budget,
-- enough experimental detail for reproduction,
-- honest limitations and scope boundaries,
-- clear mapping from claims to evidence.
+- strict double-blind anonymization (except single-blind journals such as JCP/CMAME/IEEE Transactions — check CFP),
+- clear separation of continuous physics/PDEs, spatial/neural representation, and discrete solver/optimization,
+- full runtime & hardware disclosure table (DoFs / grid / particle / parameter counts, GPU/CPU model, precision `fp32`/`fp64`, offline training + per-scene warmup + per-step wall-clock time, peak VRAM),
+- honest limitations (failure regimes, extreme stiffness/deformation, topology or boundary-condition limits),
+- clear mapping from claims to quantitative + visual/temporal evidence.
 
-## NeurIPS
-
-Planning implications:
-
-- The paper checklist is mandatory.
-- Claims in the Abstract and Introduction must align with the actual evidence.
-- The paper should discuss limitations honestly.
-- Reproducibility details, hyperparameters, data access, and compute usage should be documented.
-- Statistical reporting should specify error bars, number of runs, and how uncertainty is computed.
-
-Final-check implications:
-
-- Confirm the paper checklist is complete.
-- Ensure limitations, reproducibility details, and compute reporting exist somewhere appropriate.
-- Verify theory papers include assumptions and full proofs in the main paper or appendix.
-
-## ICML
+## ACM SIGGRAPH / SIGGRAPH Asia & ACM TOG
 
 Planning implications:
 
-- The paper must budget space for an ICML-style Broader Impact statement.
-- Reproducibility expectations are strong: data splits, hyperparameters, search ranges, and compute should be documented.
-- Statistical reporting should state whether uncertainty uses standard deviation, standard error, or confidence intervals.
+- **Two tracks at SIGGRAPH / SIGGRAPH Asia**:
+  - **Journal track (ACM TOG)**: `\documentclass[acmtog,anonymous,review]{acmart}` with `\citestyle{acmauthoryear}`. Typically ~10–14 pages of main technical content (excluding references; verify current CFP length-equivalence rules).
+  - **Conference track**: `\documentclass[sigconf,anonymous,review]{acmart}` with `\citestyle{acmauthoryear}`. Strict page limit (typically 8–9 content pages + references-only pages; verify current CFP).
+- **Page-1 Teaser Figure (`\begin{teaserfigure}`) is virtually mandatory**: placed before `\maketitle`, showcasing the flagship simulation/neural-field capability, complex geometry/physics, and key visual/quantitative takeaway at a glance.
+- **Representative Image**: prepare a clean high-res representative image (with no embedded author metadata) required by the submission portal.
+- **Supplemental Video is critical**: for physics simulation, dynamic neural fields, and interactive/iterative solvers, reviewers rely heavily on the 3–5 minute MP4 supplemental video (see `/supplemental-video`) to judge temporal stability, contact/collision fidelity, flickering, and real-time speed.
+- **Performance & Discretization Table**: every major figure/example in a SIGGRAPH/TOG simulation paper must have a corresponding row in a statistics table listing scene name, DoFs / vertices / tets / particles / network params, $\Delta t$, substeps, linear/Newton iterations, memory, precomputation/training time, and ms/frame.
 
 Final-check implications:
 
-- Ensure the Broader Impact statement is present in the expected location.
-- Confirm anonymization is strict: no author names, acknowledgments, grant IDs, or self-identifying repository links.
-- Verify experimental details are detailed enough for replication.
+- Verify `\citestyle{acmauthoryear}` and `\bibliographystyle{ACM-Reference-Format}` (or `acm`) — SIGGRAPH/TOG uses author–year citations `(Author et al. 2025)`, NOT numeric `[1]`.
+- Confirm `\begin{CCSXML}` and `\ccsdesc{Computing methodologies~Physical simulation}` (or appropriate CCS concepts) and `\keywords{...}` are populated.
+- Strip author/institution metadata from PDF (`exiftool` / `pdfinfo`) AND from supplemental video container metadata and voiceover/title cards!
+- Check all error heatmaps use a shared colorbar range across compared methods.
 
-## ICLR
+## Eurographics (EG) / CGF / SCA / SGP / Pacific Graphics
 
 Planning implications:
 
-- Reproducibility and ethics statements are often recommended even if not always mandatory.
-- If LLMs materially contributed to ideation or writing to the point of authorship-like contribution, plan a disclosure section or appendix note.
-- Keep the story front-loaded because ICLR reviewers often judge quickly from the early pages.
+- Published in *Computer Graphics Forum (CGF)* (or ACM proceedings for some SCA tracks — verify current year CFP).
+- Typically two-column format (`egpubl.cls`), 9–10 pages main body + references.
+- **SCA (Symposium on Computer Animation)**: strong emphasis on time-integration stability, large timesteps, contact/friction, fluid/cloth/hair/elastodynamics dynamics, and supplemental video rollouts.
+- **SGP (Symposium on Geometry Processing)**: strong emphasis on discrete differential geometry, exactness on meshes/point clouds/SDFs, robustness on Thingi10K / wild meshes (non-manifold, slivers, open boundaries), and mathematical rigor.
 
 Final-check implications:
 
-- Decide whether LLM disclosure is required for this project.
-- Confirm the paper includes enough reproducibility guidance, code/data availability information, and limitations discussion.
-- Check that the contribution is already clear by the end of the Introduction.
+- Confirm double-blind compliance (anonymized Submission ID in header/macro).
+- Verify mesh/geometry robustness stress tests (e.g., Thingi10K or noisy scans) if claiming geometric generality.
+- Ensure supplemental video timestamps match scenarios discussed in the text.
 
-## IEEE Journal (Transactions / Letters)
+## JCP / CMAME / SIAM SISC (Computational Physics & Numerical PDEs)
 
 Planning implications:
 
-- IEEE journals are typically **not anonymous** — include full author names, affiliations, and IEEE membership status from submission.
-- Use `\documentclass[journal]{IEEEtran}` with `\cite{}` (numeric citations via `cite` package). Do NOT use `natbib`.
-- References **count toward the page limit**. IEEE Transactions typically allow 12-14 pages total; IEEE Letters (e.g., WCL, CL, SPL) typically allow 4-5 pages total. Check the specific journal's author guidelines.
-- Include an `\begin{IEEEkeywords}` block immediately after the abstract.
-- The bibliography style must be `IEEEtran.bst` (produces numeric `[1]` style citations).
-- IEEE journals may require a biosketch (`\begin{IEEEbiography}`) for each author in the camera-ready version.
-- Some IEEE journals require a cover letter addressing how the paper differs from conference versions (if applicable).
+- Typically **single-blind** journal format (`elsarticle` for JCP/CMAME, `siamart` for SISC) — verify journal guide.
+- **Method of Manufactured Solutions (MMS) & Convergence Order Tables are expected**: show spatial $h$-refinement and temporal $\Delta t$-refinement log-log slopes ($L_2$, $L_\infty$, $H^1$ errors) before complex 3D engineering benchmarks.
+- **Conservation & Stability Analysis**: include discrete energy / momentum / divergence-free trajectories over long horizons and conditioning / spectral radius / CFL analysis.
+- **Fair Classical Baselines**: compare Neural Operators / PINNs / hybrid solvers against well-tuned FEM / FVM / DG / Spectral / Multigrid solvers at matched precision (`fp64` when machine-precision convergence is studied; explain `fp32` saturation explicitly if using single precision).
 
 Final-check implications:
 
-- Confirm author names and IEEE membership grades are correct (Member, Senior Member, Fellow).
-- Verify the total page count including references is within the journal's limit.
-- Check that all figures meet IEEE quality requirements: 300 dpi minimum, proper axis labels, readable when printed in grayscale.
-- Ensure the paper uses two-column IEEE format throughout (the `[journal]` option handles this).
-- Verify no `\citep` or `\citet` commands are present — IEEE uses `\cite{}` only.
-- Check that `\bibliographystyle{IEEEtran}` is used.
+- Verify zero "inverse crime" (reference solutions computed on substantially finer grids/orders or analytical solutions).
+- Report exact solver tolerances (`rtol`, `atol`), quadrature rules, boundary condition enforcement, and offline training + data generation costs alongside inference times.
 
-## IEEE Conference (ICC, GLOBECOM, INFOCOM, ICASSP, etc.)
+## CVPR / ICCV / ECCV / 3DV (3D Vision, Neural Fields & Differentiable Physics)
 
 Planning implications:
 
-- Most IEEE conferences are **not anonymous** (except some like IEEE S&P). Include full author information.
-- Use `\documentclass[conference]{IEEEtran}` with `\cite{}` (numeric citations).
-- References **count toward the page limit**. Typical limit: 5-6 pages (e.g., ICC, GLOBECOM), some allow up to 8 pages (e.g., INFOCOM). Extra pages may incur additional charges.
-- Include `\begin{IEEEkeywords}` after the abstract.
-- Conference papers do NOT include author biographies.
-- Some IEEE conferences accept 2-page extended abstracts — confirm the paper category before planning.
+- Strict 8-page main body limit (two-column `cvpr`/`iccv`/`eccv` style), references excluded.
+- Strong visual comparison grids with zoomed-in crop boxes highlighting thin structures, sharp geometry, specular reflections, and contact boundaries.
+- Quantitative metrics must pair appearance (PSNR, SSIM, LPIPS) with geometry (Chamfer Distance, F-score, normal consistency, Eikonal error) and physical plausibility (penetration, trajectory error) where applicable.
 
 Final-check implications:
 
-- Verify total page count including references fits within the conference limit.
-- Check that figures are readable at the two-column conference format size.
-- Ensure `\bibliographystyle{IEEEtran}` is used.
-- Verify no `\citep` or `\citet` commands are present.
-- Confirm the correct `\documentclass` option (`[conference]`, not `[journal]`).
-- Some conferences require IEEE copyright notice — check submission portal for specific requirements.
+- Confirm anonymous Paper ID is set in the style macro (`\def\cvprPaperID{...}`).
+- Ensure per-scene optimization time, training memory, and rendering/simulation FPS are reported in the main comparison table.
+
+## NeurIPS / ICML / ICLR (Neural PDEs, Neural Operators, Differentiable Simulation & ML)
+
+Planning implications:
+
+- Main body limit: NeurIPS = 9 pages, ICLR = 9 pages, ICML = 8 pages (references and appendices outside main page budget).
+- For Neural PDE / Physics-ML submissions: ML reviewers expect multi-seed statistical reporting AND evaluation on standard PDE/physics benchmarks (e.g., PDEBench, Navier–Stokes, Darcy, Elasticity, MeshGraphNets benchmarks, DiffTaichi/Warp tasks) alongside OOD generalization (unseen Reynolds numbers, boundary conditions, or geometries).
+- NeurIPS requires the mandatory Paper Checklist; ICML requires the Broader Impact statement; ICLR strongly values front-loaded clarity and reproducibility statements.
+
+Final-check implications:
+
+- Confirm venue-required checklists / impact statements are complete.
+- Verify theory theorems state explicit regularity / Sobolev / Lipschitz assumptions and include complete proofs in the appendix.
+- Confirm strict double-blind anonymization (no GitHub usernames, server hostnames, or grant numbers).
+
+## IEEE Journal & Conference (IEEE TVCG, TPAMI, ICRA, etc.)
+
+Planning implications:
+
+- **IEEE TVCG** (Visualization & Computer Graphics): uses `IEEEtran` (`[journal]` or VGTC journal template depending on track — check whether regular TVCG submission or IEEE VR/VIS track, as VR/VIS tracks are double-blind while regular TVCG is single-blind).
+- Use `\cite{}` (numeric citations via `cite` package, `IEEEtran.bst`). Do NOT mix `natbib` `\citep`/`\citet`.
+- References **count toward the page limit** in IEEE journals/conferences (TVCG regular papers typically 12 pages + up to 2–4 paid overlength pages).
+
+Final-check implications:
+
+- Verify no `\citep` or `\citet` commands exist; check `\bibliographystyle{IEEEtran}`.
+- Check 300+ DPI figures and `\begin{IEEEkeywords}` block.
 
 ## Minimal Submission Checklist
 
 Before submission, verify:
 
-- the venue-specific required sections are present,
-- the page budget is satisfied for the main body,
-- the contribution bullets do not overclaim,
-- citations, figures, tables, and references are internally consistent,
-- the PDF is anonymized and ready for reviewer consumption.
+- the venue-specific document class, citation style (`acmauthoryear` vs `natbib` vs numeric `\cite`), and page budget are satisfied,
+- Page-1 teaser figure (for graphics/vision venues) and performance/discretization breakdown table are complete,
+- classical vs. neural baselines are compared fairly on accuracy–runtime Pareto (with training/warmup costs disclosed),
+- citations, figures, colormaps, equations, and supplemental video references are internally consistent,
+- the PDF (and supplemental video, if double-blind) is fully anonymized.

@@ -42,21 +42,21 @@ Parse `$ARGUMENTS` for a `— sources:` directive:
 
 Examples:
 ```
-/research-lit "diffusion models"                                    → all (default, no S2)
-/research-lit "diffusion models" — sources: all                     → all (default, no S2)
-/research-lit "diffusion models" — sources: zotero                  → Zotero only
-/research-lit "diffusion models" — sources: zotero, web             → Zotero + web
-/research-lit "diffusion models" — sources: local                   → local PDFs only
+/research-lit "neural fields for elastodynamics"                    → all (default, no S2)
+/research-lit "walk on spheres PDE solver" — sources: all           → all (default, no S2)
+/research-lit "frictional contact IPC" — sources: zotero            → Zotero only
+/research-lit "neural operators Navier-Stokes" — sources: zotero, web → Zotero + web
+/research-lit "differentiable MPM" — sources: local                 → local PDFs only
 /research-lit "topic" — sources: obsidian, local, web               → skip Zotero
-/research-lit "topic" — sources: web, semantic-scholar              → web + S2 API (IEEE/ACM venue papers)
+/research-lit "topic" — sources: web, semantic-scholar              → web + S2 API (ACM TOG / SIGGRAPH / CGF / JCP / IEEE venue papers)
 /research-lit "topic" — sources: deepxiv                            → DeepXiv only
 /research-lit "topic" — sources: all, deepxiv                       → default sources + DeepXiv
-/research-lit "topic" — sources: all, semantic-scholar              → all + S2 API
-/research-lit "topic" — sources: exa                               → Exa only (broad web + content extraction)
+/research-lit "topic" — sources: all, semantic-scholar              → all + S2 API (strongly recommended for SIGGRAPH/TOG/JCP papers not on arXiv)
+/research-lit "topic" — sources: exa                               → Exa only (project pages + code + blogs + papers)
 /research-lit "topic" — sources: all, exa                          → default sources + Exa web search
-/research-lit "topic" — sources: gemini                            → Gemini only (AI-powered broad discovery)
+/research-lit "topic" — sources: gemini                            → Gemini only (AI-powered broad discovery across graphics & numerical aliases)
 /research-lit "topic" — sources: all, gemini                       → default sources + Gemini discovery
-/research-lit "topic" — sources: gemini, semantic-scholar           → Gemini + S2 (broad discovery + venue metadata)
+/research-lit "topic" — sources: gemini, semantic-scholar           → Gemini + S2 (broad discovery + ACM/Elsevier/IEEE venue metadata)
 /research-lit "topic" — sources: openalex                          → OpenAlex only (open citation graph + institutions)
 /research-lit "topic" — sources: semantic-scholar, openalex         → S2 + OpenAlex (complementary metadata)
 ```

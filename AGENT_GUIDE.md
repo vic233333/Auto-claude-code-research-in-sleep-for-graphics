@@ -2,7 +2,7 @@
 
 > **For AI agents reading this repo cold.** If you are a human, see [README.md](README.md) or [docs/ARIS_INTRO.html](https://wanshuiyin.github.io/Auto-claude-code-research-in-sleep/ARIS_INTRO.html).
 
-ARIS is a research harness: composable Markdown skills that orchestrate the ML research lifecycle through cross-model adversarial collaboration. Executor (Claude / Codex / Cursor / Antigravity / Copilot CLI) writes code & papers; reviewer (GPT-6-Astra via Codex MCP, Claude / Gemini via `claude-review` / `gemini-review` MCP, or Copilot's evidence-gated native complementary reviewer for `/auto-review-loop`) critiques independently.
+ARIS (Graphics & Physics Edition) is a research harness: composable Markdown skills that orchestrate the **Computer Graphics, Physics-Based Simulation, Neural Fields & Differentiable Physics, and Neural Numerical Methods** research lifecycle through cross-model adversarial collaboration. Executor (Claude / Codex / Cursor / Antigravity / Copilot CLI) derives formulations, implements solvers/neural fields, runs benchmarks, and writes papers; reviewer (GPT-6-Astra via Codex MCP, Claude / Gemini via `claude-review` / `gemini-review` MCP, or Copilot's evidence-gated native complementary reviewer for `/auto-review-loop`) critiques physical invariants, classical-vs-neural Accuracy–Runtime Pareto fairness, mathematical rigor, and visual/temporal fidelity independently.
 
 > **Source of Truth.** This file is a *routing index*, not a specification.
 > Behavior of a skill lives in `skills/<name>/SKILL.md`. System-wide
@@ -27,7 +27,12 @@ acceptance requires actual identities, completed scope, and the applicable gate.
 The two partial overlays are frozen; [migration](skills/skills-codex/README.md#migrate-frozen-partial-overlays)
 preserves existing links and customizations.
 
-**Full catalog**: [`docs/SKILLS_CATALOG.md`](docs/SKILLS_CATALOG.md) — **87 skills**, grouped by role.
+**Full catalog**: [`docs/SKILLS_CATALOG.md`](docs/SKILLS_CATALOG.md) — **90 skills**, grouped by role.
+
+For Computer Graphics, Physics Simulation, Neural Fields, and Neural Numerical Methods:
+- Start discovery with [`/idea-discovery-graphics`](skills/idea-discovery-graphics/SKILL.md) (or general [`/idea-discovery`](skills/idea-discovery/SKILL.md)), grounded by [`graphics-simulation-protocol.md`](skills/shared-references/graphics-simulation-protocol.md).
+- Verify convergence orders (MMS), rollout conservation/invariants ($\det\mathbf{F}>0$, non-penetration, energy drift), and classical-vs-neural Pareto efficiency with [`/solver-benchmark`](skills/solver-benchmark/SKILL.md).
+- Build and audit SIGGRAPH / TOG / Eurographics / CVPR supplemental rollout videos with [`/supplemental-video`](skills/supplemental-video/SKILL.md).
 
 Use [`/lean-formalize`](skills/lean-formalize/SKILL.md) when the user requests Lean work or a substantial mathematical obligation benefits from formal verification. It preserves the original statement, connects the proof, and checks the final declaration and its axioms; ordinary mathematical drafting continues to use `/proof-writer`.
 
@@ -113,7 +118,7 @@ Controls whether mandatory audits gate the final report. `lite` / `balanced` def
 — human checkpoint: true | false             # pause for approval (default: false)
 — AUTO_PROCEED: true | false                 # auto-continue at gates (default: true)
 — difficulty: medium | hard | nightmare      # reviewer adversarial level
-— venue: ICLR | NeurIPS | ICML | ...         # target venue (no silent default; /research-pipeline binds it at the paper stage)
+— venue: SIGGRAPH | ACM_TOG | EUROGRAPHICS | JCP | CVPR | NeurIPS | ICLR | ICML # target venue (no silent default; /research-pipeline binds it at the paper stage)
 — sources: web, zotero, deepxiv, exa, ...    # literature sources
 — gpu: local | remote | vast | modal         # GPU backend
 — reviewer: auto | codex | oracle-pro | manual # reviewer routing; auto is native only for Copilot /auto-review-loop
@@ -262,7 +267,8 @@ Read these before invoking review-related or audit-class skills:
 | [`citation-discipline.md`](skills/shared-references/citation-discipline.md) | Citation rules |
 | [`effort-contract.md`](skills/shared-references/effort-contract.md) | Effort level specifications |
 | [`writing-principles.md`](skills/shared-references/writing-principles.md) | Writing standards |
-| [`venue-checklists.md`](skills/shared-references/venue-checklists.md) | Venue formatting |
+| [`graphics-simulation-protocol.md`](skills/shared-references/graphics-simulation-protocol.md) | Continuous-to-discrete/neural PDE separation, physical invariants, fair GPU classical solver Pareto, visual/temporal standards |
+| [`venue-checklists.md`](skills/shared-references/venue-checklists.md) | Venue formatting (SIGGRAPH / ACM TOG, Eurographics, JCP / CMAME, CVPR, NeurIPS, ICLR, ICML, IEEE TVCG) |
 
 ## Research Wiki (Optional)
 

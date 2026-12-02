@@ -24,9 +24,9 @@ Draft a LaTeX paper based on: **$ARGUMENTS**
 ## Constants
 
 - **REVIEWER_MODEL = `gpt-6-astra`** — Model used via Codex MCP for section review. For `backend=codex`, use an OpenAI model.
-- **TARGET_VENUE = `ICLR`** — Default venue. Supported: `ICLR`, `NeurIPS`, `ICML`, `CVPR` (also ICCV/ECCV), `ACL` (also EMNLP/NAACL), `AAAI`, `ACM` (ACM MM, SIGIR, KDD, CHI, etc.), `IEEE_JOURNAL` (IEEE Transactions / Letters, e.g., T-PAMI, JSAC, TWC, TCOM, TSP, TIP), `IEEE_CONF` (IEEE conferences, e.g., ICC, GLOBECOM, INFOCOM, ICASSP). Determines style file and formatting.
-- **ANONYMOUS = true** — If true, use anonymous author block. Set `false` for camera-ready. Note: most IEEE venues do NOT use anonymous submission — set `false` for IEEE.
-- **MAX_PAGES = 9** — Main body page limit. For ML conferences: counts from first page to end of Conclusion section, references and appendix NOT counted. **For IEEE venues: references ARE counted toward the page limit.** Typical limits: IEEE journal = no strict limit (but 12-14 pages typical for Transactions, 4-5 for Letters), IEEE conference = 5-8 pages including references.
+- **TARGET_VENUE = `SIGGRAPH`** — Default venue (`acmtog_siggraph.tex`). Supported: `SIGGRAPH` / `ACM_TOG` (ACM Transactions on Graphics / SIGGRAPH journal track, `\documentclass[acmtog,anonymous,review]{acmart}` + `\citestyle{acmauthoryear}` + Page-1 `\begin{teaserfigure}`), `SIGGRAPH_CONF` (`siggraph_conf.tex`, `\documentclass[sigconf,anonymous,review]{acmart}`), `EUROGRAPHICS` (`CGF` / `SCA` / `SGP`), `JCP` (`jcp_physics.tex` for JCP / CMAME / SISC numerical PDEs), `CVPR` (also ICCV/ECCV/3DV), `NeurIPS`, `ICLR`, `ICML`, `IEEE_JOURNAL` (incl. `IEEE TVCG`, T-PAMI), `IEEE_CONF`, `ACM`, `ACL`, `AAAI`. Determines style file, teaser placement, and citation format.
+- **ANONYMOUS = true** — If true, use anonymous author block. Set `false` for camera-ready or single-blind journals (`JCP`, `IEEE_JOURNAL`).
+- **MAX_PAGES = 11** — Main body page limit (adjusts to `TARGET_VENUE`: SIGGRAPH/TOG ≈ 10–12 content pages + refs; SIGGRAPH_CONF / CVPR = 8; NeurIPS / ICLR = 9; ICML = 8; JCP = 18–24 single-column; **IEEE venues incl. TVCG count references inside the page limit**).
 - **DBLP_BIBTEX = true** — Fetch real BibTeX from DBLP/CrossRef instead of LLM-generated entries. Eliminates hallucinated citations. Zero install required. Set `false` to use legacy behavior (LLM search + `[VERIFY]` markers).
 
 ## Inputs
@@ -118,7 +118,27 @@ Original idea: @zhangpelf in [#217](https://github.com/wanshuiyin/Auto-claude-co
 
 ### Venue-Specific Setup
 
-The skill includes conference templates in `templates/`. Select based on TARGET_VENUE:
+The skill includes conference and journal templates in `templates/`. Select based on TARGET_VENUE:
+
+**SIGGRAPH / ACM TOG (`SIGGRAPH` or `ACM_TOG`):**
+```latex
+\documentclass[acmtog,anonymous,review]{acmart}
+\citestyle{acmauthoryear}
+% Place \begin{teaserfigure} ... \end{teaserfigure} BEFORE \maketitle!
+% Copy acmart.cls, acm.bst, and acmtog_siggraph.tex from templates/
+```
+
+**SIGGRAPH Conference Track (`SIGGRAPH_CONF`):**
+```latex
+\documentclass[sigconf,anonymous,review]{acmart}
+\citestyle{acmauthoryear}
+% Uses siggraph_conf.tex + acmart.cls + \begin{teaserfigure}
+```
+
+**JCP / CMAME / Computational Physics (`JCP`):**
+```latex
+% Uses jcp_physics.tex (single-column numerical PDE preprint style with MMS & theorem support)
+```
 
 **ICLR:**
 ```latex

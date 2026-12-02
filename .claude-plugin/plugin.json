@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "aris",
-  "description": "ARIS research workflow as a Claude Code plugin: literature review, idea discovery, experiments, paper writing, rebuttal, slides — with a cross-model Codex reviewer. Run /aris:setup once after installing.",
+  "description": "ARIS research workflow for Computer Graphics, Physics Simulation, Neural Fields & Neural Numerical Methods: literature review, idea discovery, solver/MMS benchmarks, SIGGRAPH/TOG/JCP/NeurIPS paper writing, supplemental video, rebuttal, slides — with a cross-model Codex reviewer. Run /aris:setup once after installing.",
   "author": {
     "name": "wanshuiyin",
     "url": "https://github.com/wanshuiyin"

@@ -84,7 +84,12 @@ def _looks_like_arxiv_id(value: str) -> bool:
     return bool(_NEW_STYLE_ID_RE.match(value) or _OLD_STYLE_ID_RE.match(value))
 
 
-def _api_url(query: str, max_results: int, start: int) -> str:
+def _api_url(
+    query: str,
+    max_results: int,
+    start: int,
+    categories: list[str] | str | None = None,
+) -> str:
     """Build the arXiv API URL for a search query or specific ID lookup."""
     query = query.strip()
     if query.startswith("id:"):
@@ -92,8 +97,18 @@ def _api_url(query: str, max_results: int, start: int) -> str:
     elif _looks_like_arxiv_id(query):
         params = {"id_list": _normalize_id(query)}
     else:
+        cat_list: list[str] = []
+        if isinstance(categories, str):
+            cat_list = [c.strip() for c in categories.split(",") if c.strip()]
+        elif categories:
+            cat_list = [str(c).strip() for c in categories if str(c).strip()]
+        search_q = query
+        if cat_list:
+            cat_expr = " OR ".join(f"cat:{c}" for c in cat_list)
+            base_q = search_q if ":" in search_q else f'all:({search_q})'
+            search_q = f"({base_q}) AND ({cat_expr})"
         params = {
-            "search_query": query,
+            "search_query": search_q,
             "start": start,
             "max_results": max_results,
             "sortBy": "relevance",
@@ -187,9 +202,14 @@ def _parse_entry(entry: ET.Element) -> dict:
     }
 
 
-def search(query: str, max_results: int = 10, start: int = 0) -> list[dict]:
+def search(
+    query: str,
+    max_results: int = 10,
+    start: int = 0,
+    categories: list[str] | str | None = None,
+) -> list[dict]:
     """Search arXiv and return a list of paper dictionaries."""
-    url = _api_url(query, max_results=max_results, start=start)
+    url = _api_url(query, max_results=max_results, start=start, categories=categories)
     root = _fetch_atom(url)
     return [_parse_entry(entry) for entry in root.findall(f"{{{_ATOM_NS}}}entry")]
 
@@ -280,6 +300,11 @@ def _build_parser() -> argparse.ArgumentParser:
             default=0,
             help="Start offset for pagination (default: 0).",
         )
+        p.add_argument(
+            "--categories",
+            default=None,
+            help="Optional comma-separated arXiv categories (e.g. cs.GR,physics.comp-ph,math.NA,cs.CV,cs.LG).",
+        )
 
     search_parser = subparsers.add_parser("search", help="Search arXiv papers")
     _add_search_args(search_parser)
@@ -315,7 +340,12 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
     if args.command in ("search", "get", "fetch"):
-        results = search(args.query, max_results=args.max, start=args.start)
+        results = search(
+            args.query,
+            max_results=args.max,
+            start=args.start,
+            categories=args.categories,
+        )
         print(json.dumps(results, ensure_ascii=False, indent=2))
         return 0
 

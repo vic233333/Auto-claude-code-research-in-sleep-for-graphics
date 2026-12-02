@@ -1,0 +1,52 @@
+%% jcp_physics.tex — Computational Physics / Numerical PDEs (JCP / CMAME / SISC Preprint Style)
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{assumption}{Assumption}{Assumptions}
+
+\graphicspath{{figures/}}
+\input{math_commands.tex}
+
+\title{Paper Title: Structure-Preserving Neural Numerical Method}
+\author{Author Name(s) \\ \small Affiliation(s)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/0_abstract}
+\end{abstract}
+
+\noindent\textbf{Keywords:} numerical PDEs, physics-based simulation, neural operators, neural fields, structure-preserving discretization
+
+\input{sections/1_introduction}
+\input{sections/2_related_work}
+\input{sections/3_formulation}
+\input{sections/4_method}
+\input{sections/5_experiments}
+\input{sections/6_conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

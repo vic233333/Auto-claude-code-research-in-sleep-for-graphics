@@ -23,12 +23,12 @@
 # --list-groups. Every skills/<name>/SKILL.md must appear exactly once;
 # tests/test_skill_groups.py enforces catalog completeness.
 group	lit-search	文献检索	arXiv/OpenAlex/Semantic Scholar 等文献搜索、抓取与阅读
-group	ideation	选题与方向	找 idea、查新、方向打磨、research wiki 与总编排 pipeline
-group	review-loop	自动评审闭环	跨模型自动 review 循环与对抗性评审
-group	theory	公式与证明	公式推导、证明撰写与证明审查
-group	experiments	实验与算力	实验计划/执行/监控/分析与 GPU 集群、无服务器算力
-group	paper-core	论文写作主线	从大纲到 PDF 的写作、编译、数字/引用/诚信审计
-group	paper-visuals	配图与展示	插图、示意图、海报、幻灯片与演讲
+group	ideation	选题与方向	图形学/物理仿真/神经场/神经数值方法选题、查新、方案打磨、research wiki 与总编排 pipeline
+group	review-loop	自动评审闭环	跨模型自动 review 循环与 SIGGRAPH/TOG/JCP/NeurIPS 级对抗评审
+group	theory	公式与证明	连续介质力学/变分/PDE 公式推导、收敛稳定性证明与审查
+group	experiments	实验与求解器评测	实验计划/执行/监控、MMS 收敛阶与物理守恒评测、Pareto 对比及 GPU 算力
+group	paper-core	论文写作主线	从大纲到 SIGGRAPH/TOG/NeurIPS PDF 的写作、编译、数字/引用/诚信审计
+group	paper-visuals	配图、视频与展示	Teaser 与数据图、补充视频(MP4)、示意图、海报、幻灯片与演讲
 group	submission	投稿与基金	返修 rebuttal、重投 pipeline、基金申请书
 group	patent	专利	发明构建、权利要求、实施例到各国格式的专利流水线
 group	meta-utils	元工具与杂项	skill 语料自优化、通知、面试准备等
@@ -46,6 +46,7 @@ skill	research-lit	lit-search	-	文献综述与相关工作分析
 skill	comm-lit-review	lit-search	-	通信领域专用文献综述
 skill	idea-creator	ideation	-	给定方向生成并排序研究 idea
 skill	idea-discovery	ideation	idea-creator,novelty-check,research-lit,research-review,research-refine-pipeline,research-refine,render-html	W1:从方向到验证过的 idea 全流程
+skill	idea-discovery-graphics	ideation	idea-creator,novelty-check,research-lit,research-review,research-refine-pipeline	W1 图形学/物理仿真/神经场与神经数值方法特化版
 skill	idea-discovery-robot	ideation	idea-creator,novelty-check,research-lit,research-review	W1 机器人/具身智能特化版
 skill	novelty-check	ideation	-	idea 查新(有没有人做过)
 skill	research-refine	ideation	-	粗糙方向打磨成聚焦提案
@@ -69,7 +70,8 @@ skill	research-implement-feature	experiments	-	从"给我实现 X"直接开建�
 skill	experiment-queue	experiments	-	SSH 批量实验队列(OOM 重试)
 skill	run-experiment	experiments	-	部署运行实验(本地/远程/云 GPU)
 skill	monitor-experiment	experiments	-	监控实验进度收集结果
-skill	analyze-results	experiments	-	结果统计分析与对比表
+skill	analyze-results	experiments	-	收敛阶/Pareto/物理守恒量与多随机种子统计分析
+skill	solver-benchmark	experiments	-	求解器收敛阶(MMS)、物理守恒量与精度-耗时 Pareto 评测
 skill	training-check	experiments	-	训练健康度检查
 skill	system-profile	experiments	-	GPU 环境画像(跨机器复用)
 skill	dse-loop	experiments	-	设计空间探索自动调参循环
@@ -103,6 +105,7 @@ skill	paper-poster-html	paper-visuals	-	学术海报生成(HTML 版)
 skill	paper-slides	paper-visuals	-	会议幻灯(beamer→PDF+PPTX)
 skill	paper-talk	paper-visuals	paper-slides,slides-polish	演讲稿+幻灯一体
 skill	slides-polish	paper-visuals	-	幻灯片打磨
+skill	supplemental-video	paper-visuals	-	SIGGRAPH/TOG/CVPR 补充视频分镜、渲染与 FFmpeg 合成审计
 skill	rebuttal	submission	render-html	W4:审稿意见解析与安全回复
 skill	resubmit-pipeline	submission	auto-paper-improvement-loop,proof-checker,paper-claim-audit,citation-audit,kill-argument,paper-compile,integrity-forensics	被拒后重投全流程
 skill	grant-proposal	submission	research-lit,novelty-check,research-review	基金申请书(NSFC/NSF/科研費等)
@@ -118,4 +121,4 @@ skill	patent-novelty-check	patent	-	专利新颖性核查
 skill	meta-optimize	meta-utils	-	skill 语料自优化提案
 skill	meta-apply	meta-utils	meta-optimize	落地已批准的语料补丁
 skill	feishu-notify	meta-utils	-	飞书通知
-skill	interview-cheatsheet	meta-utils	-	ML/LLM 面试速查手册生成
+skill	interview-cheatsheet	meta-utils	-	图形学/物理仿真/神经场/数值 PDE 与 ML 深度教程及面试手册

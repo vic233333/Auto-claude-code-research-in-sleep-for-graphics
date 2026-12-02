@@ -20,10 +20,20 @@ Search topic or arXiv paper ID: $ARGUMENTS
   documented in Step 2.
 
 > Overrides (append to arguments):
-> - `/arxiv "attention mechanism" - max: 20` - return up to 20 results
+> - `/arxiv "neural preconditioner elasticity" - categories: cs.GR,math.NA,physics.comp-ph - max: 20` - filter by graphics / numerical / physics categories
+> - `/arxiv "walk on spheres PDE" - max: 20` - return up to 20 results
 > - `/arxiv "2301.07041" - download` - download a specific paper by ID
 > - `/arxiv "query" - dir: literature/` - save PDFs to a custom directory
 > - `/arxiv "query" - download: all` - download all result PDFs
+
+## Graphics, Simulation & Neural PDE Category Presets
+
+When searching Computer Graphics, Physics Simulation, Neural Fields, or Neural Numerical Methods, prefer scoping `--categories` when generic terms collide with unrelated fields:
+- `cs.GR` — Computer Graphics (SIGGRAPH / TOG / Eurographics preprints)
+- `physics.comp-ph` & `physics.flu-dyn` — Computational Physics & Fluid Dynamics
+- `math.NA` & `math.AP` — Numerical Analysis & Analysis of PDEs
+- `cs.CV` — 3D Vision, Neural Radiance Fields, 3D Gaussian Splatting, Inverse Rendering
+- `cs.LG` — Neural Operators, PINNs, Differentiable Simulation, AI4Science
 
 ## Workflow
 

@@ -28,7 +28,7 @@ Unlike posters (single page, visual-first), slides tell a **temporal story**: ea
 
 ## Constants
 
-- **VENUE = `NeurIPS`** — Target venue, determines color scheme. Supported: `NeurIPS`, `ICML`, `ICLR`, `AAAI`, `ACL`, `EMNLP`, `CVPR`, `ECCV`, `GENERIC`. Override via argument.
+- **VENUE = `SIGGRAPH`** — Target venue, determines color scheme. Supported: `SIGGRAPH`, `EUROGRAPHICS`, `CVPR`, `ECCV`, `NeurIPS`, `ICML`, `ICLR`, `AAAI`, `ACL`, `EMNLP`, `GENERIC`. Override via argument.
 - **TALK_TYPE = `spotlight`** — Talk format. Options: `oral` (15-20 min), `spotlight` (5-8 min), `poster-talk` (3-5 min), `invited` (30-45 min). Determines slide count and content depth.
 - **TALK_MINUTES = 15** — Talk duration in minutes. Auto-adjusts slide count (~1 slide/minute for oral, ~1.5 slides/minute for spotlight). Override explicitly if needed.
 - **ASPECT_RATIO = `16:9`** — Slide aspect ratio. Options: `16:9` (default, modern projectors), `4:3` (legacy).
@@ -101,6 +101,8 @@ Same as `/paper-poster-html`:
 
 | Venue | Primary | Accent | Background | Text |
 |-------|---------|--------|------------|------|
+| SIGGRAPH | `#0F5C6E` | `#C88A2E` | `#FFFFFF` | `#161A1D` |
+| EUROGRAPHICS | `#1E4E79` | `#D97706` | `#FFFFFF` | `#1E1E1E` |
 | NeurIPS | `#8B5CF6` | `#2563EB` | `#FFFFFF` | `#1E1E1E` |
 | ICML | `#DC2626` | `#1D4ED8` | `#FFFFFF` | `#1E1E1E` |
 | ICLR | `#059669` | `#0284C7` | `#FFFFFF` | `#1E1E1E` |

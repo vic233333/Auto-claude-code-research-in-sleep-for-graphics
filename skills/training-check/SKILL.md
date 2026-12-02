@@ -59,12 +59,12 @@ ssh server "tail -100 /path/to/training.log"
 ```
 
 Check these signals:
-- **Loss trend**: Is training loss decreasing over the last N steps?
-- **Eval metrics**: Are evaluation metrics improving (or at least not degrading)?
-- **NaN / Inf**: Any NaN or Inf values in loss or gradients?
-- **Spikes**: Sudden large jumps in loss (>10x normal variance)?
-- **Learning rate**: Is the schedule behaving as expected?
-- **Gradient norm**: Exploding or vanishing?
+- **Loss & PDE residual trend**: Is training loss / variational energy / PDE residual decreasing over the last N steps without stalling at a bad soft-penalty trade-off?
+- **True solution / visual / geometric eval metrics**: Are held-out relative $L_2$/$H^1$ error, PSNR/LPIPS, Chamfer Distance, or Eikonal error $\|\|\nabla \phi\| - 1\|$ actually improving (residual $\downarrow$ while true error $\uparrow$ means collocation overfitting)?
+- **Physical stability & solver health (for simulation / neural-PDE runs)**: Any non-physical energy blow-up $E(t) \gg E(0)$, element inversions ($\det\mathbf{F} \le 0$), contact interpenetration spikes, or Newton/PCG linear solver non-convergence?
+- **NaN / Inf**: Any NaN or Inf values in loss, physical state fields, or gradients?
+- **Spikes**: Sudden large jumps in loss or rollout error (>10x normal variance)?
+- **Learning rate & gradient norm**: Is the schedule behaving as expected, or are stiff PDE / contact gradients exploding/vanishing?
 
 ### Step 2: Judgment
 

@@ -1,0 +1,59 @@
+%% siggraph_conf.tex — ACM SIGGRAPH / SIGGRAPH Asia / SCA Conference Track
+\documentclass[sigconf,anonymous,review]{acmart}
+%% For camera-ready: \documentclass[sigconf]{acmart}
+
+\citestyle{acmauthoryear}
+\settopmatter{printacmref=false, printccs=true, printfolios=true}
+\setcopyright{none}
+
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{microtype}
+
+\graphicspath{{figures/}{figure/}}
+\input{math_commands.tex}
+
+\acmConference[SIGGRAPH '26]{Special Interest Group on Computer Graphics and Interactive Techniques Conference}{August 2026}{Los Angeles, CA, USA}
+\acmYear{2026}
+
+\begin{document}
+
+\title{Paper Title}
+
+\author{Anonymous Authors}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \country{Anonymous}
+}
+
+\begin{teaserfigure}
+  \centering
+  % \includegraphics[width=\textwidth]{figures/fig1_teaser.pdf}
+  \caption{Page-1 teaser figure showcasing physical complexity, visual fidelity, and runtime/accuracy advantage over classical and neural baselines.}
+  \Description{Teaser comparison figure.}
+  \label{fig:teaser}
+\end{teaserfigure}
+
+\begin{abstract}
+\input{sections/0_abstract}
+\end{abstract}
+
+\ccsdesc[500]{Computing methodologies~Physical simulation}
+\keywords{physics simulation, neural fields, numerical PDEs, computer graphics}
+
+\maketitle
+
+\input{sections/1_introduction}
+\input{sections/2_related_work}
+\input{sections/3_method}
+\input{sections/4_experiments}
+\input{sections/5_conclusion}
+
+\bibliographystyle{acm}
+\bibliography{references}
+
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

@@ -40,13 +40,13 @@ If a source is unavailable, say so clearly and continue with the available sourc
 
 Every round, read WandB first when configured. If WandB is unreachable, read the fallback logs. Inspect at least:
 
-- Training loss trend over recent checkpoints or steps.
-- Eval metrics and whether they improve, flatten, or degrade against baseline.
-- NaN or Inf in loss, gradients, activations, or logged metrics.
+- Training loss / variational energy / PDE residual trend over recent checkpoints or steps.
+- Held-out solution / visual / geometric eval metrics (relative $L_2$/$H^1$ error, PSNR/SSIM/Chamfer, Eikonal error) — watch for PDE residual dropping while true solution error stagnates or rises.
+- Physical rollout stability (when running physics simulation / neural-PDE rollouts): energy blow-up $E(t)$, element inversions ($\det\mathbf{F} \le 0$), contact penetration spikes, or Newton/PCG iteration stalls.
+- NaN or Inf in loss, physical fields, gradients, activations, or logged metrics.
 - Sudden loss spikes, divergence, or repeated failed evaluations.
-- Learning rate schedule behavior.
-- Gradient norm, if logged.
-- Plateau patterns that suggest the run is no longer useful.
+- Learning rate schedule behavior and stiff PDE / contact gradient norm, if logged.
+- Plateau patterns (e.g., `fp32` floor or MLP spectral bias) that suggest the run is no longer improving.
 
 Output one report in the current terminal with this structure:
 

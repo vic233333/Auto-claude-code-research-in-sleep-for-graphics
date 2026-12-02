@@ -79,10 +79,11 @@ Do not start symbolic manipulation before this is fixed.
 Identify the single quantity or conceptual object that should organize the derivation.
 
 Typical possibilities include:
-- objective / utility / loss
-- total cost / energy / welfare
-- conserved quantity / state variable
-- expected metric / effective rate / effective cost
+- variational energy / action / incremental potential (e.g., $\int_\Omega \Psi(\mathbf{F})\,\mathrm{d}\mathbf{X}$, discrete backward-Euler / IPC incremental potential, Dirichlet/biharmonic energy)
+- weak / Galerkin / boundary-integral formulation ($a(u, v) = \ell(v)$ with explicit $\partial\Omega$ boundary terms from integration by parts)
+- conserved or dissipated physical quantity (Hamiltonian / total mechanical energy $E(t)$, linear/angular momentum, enstrophy, divergence-free streamfunction $\mathbf{u} = \nabla \times \boldsymbol{\psi}$)
+- numerical truncation error, modified equation, or preconditioned operator spectrum $\kappa(\mathbf{P}^{-1}\mathbf{A})$
+- adjoint / implicit-differentiation sensitivity ($\mathbf{A}^\top \boldsymbol{\lambda} = \frac{\partial \mathcal{L}}{\partial \mathbf{u}}$) or neural field approximation / loss objective
 
 If the current notes start from a narrower quantity, decide explicitly whether it is:
 - the true top-level object

@@ -159,23 +159,23 @@ Map the research area to understand what exists and where the gaps are.
 1. **Scan local paper library first**: Check `papers/` and `literature/` in the project directory for existing PDFs. Read first 3 pages of relevant papers to build a baseline understanding before searching online. This avoids re-discovering what the user already knows.
 
 2. **Search recent literature** using WebSearch:
-   - Top venues in the last 2 years (NeurIPS, ICML, ICLR, ACL, EMNLP, etc.)
-   - Recent arXiv preprints (last 6 months)
-   - Use 5+ different query formulations
+   - Top Computer Graphics, Computational Physics & Scientific-ML venues (SIGGRAPH, SIGGRAPH Asia, ACM TOG, Eurographics/CGF, SCA, SGP, IEEE TVCG, JCP, CMAME, SISC, CVPR, NeurIPS, ICML, ICLR)
+   - Recent arXiv preprints (`cs.GR`, `physics.comp-ph`, `math.NA`, `cs.CV`, `cs.LG` in the last 6-12 months) plus classic foundational solvers when relevant
+   - Use 5+ different query formulations spanning both neural terminology (INR, HashGrid, 3DGS, Neural Operator, PINN, differentiable simulation) and classical numerical terminology (FEM, MPM, IPC, multigrid, BEM, Walk-on-Spheres, symplectic integration)
    - Read abstracts and introductions of the top 10-15 papers
 
 2. **Build a landscape map**:
-   - Group papers by sub-direction / approach
+   - Group papers by physical governing equation, spatial/neural representation, and solver/time-integration regime
    - Identify what has been tried and what hasn't
-   - Note recurring limitations mentioned in "Future Work" sections
+   - Note recurring limitations mentioned in "Limitations & Future Work" sections (e.g., element inversion, spectral bias, per-scene training cost, contact tunneling, memory scaling)
    - Flag any open problems explicitly stated by multiple papers
 
 3. **Identify structural gaps**:
-   - Methods that work in domain A but haven't been tried in domain B
-   - Contradictory findings between papers (opportunity for resolution)
-   - Assumptions that everyone makes but nobody has tested
-   - Scaling regimes that haven't been explored
-   - Diagnostic questions that nobody has asked
+   - Discretization / representation duality (e.g., methods restricted to uniform grids that break on wild meshes, codimensional shells, or topology changes)
+   - Physical invariants & guarantees violated by current neural/classical approaches (energy drift, $\det\mathbf{F}\le 0$, penetration, divergence error, lack of $\mathrm{SO}(3)$ objectivity)
+   - Classical-vs-neural Accuracy–Runtime Pareto gaps (where neural methods are slower at high precision or classical solvers stall under extreme stiffness/contact)
+   - Scaling & OOD regimes that haven't been explored (long-horizon rollouts, high $\mathrm{Re}$/stiffness ratios, zero-shot geometry/BC transfer)
+   - Diagnostic questions that nobody has measured rigorously
 
 ### Phase 2: Idea Generation (brainstorm with external LLM)
 
@@ -186,7 +186,7 @@ spawn_agent:
   model: REVIEWER_MODEL
   reasoning_effort: xhigh
   message: |
-    You are a senior ML researcher brainstorming research ideas.
+    You are a senior Computer Graphics, Physics Simulation, and Scientific ML researcher (SIGGRAPH / ACM TOG / JCP / NeurIPS level) brainstorming publishable research ideas.
 
     Research direction: [user's direction]
 
@@ -198,9 +198,9 @@ spawn_agent:
 
     Generate 8-12 concrete research ideas. For each idea:
     1. One-sentence summary
-    2. Core hypothesis (what you expect to find and why)
-    3. Minimum viable experiment (what's the cheapest way to test this?)
-    4. Expected contribution type: empirical finding / new method / theoretical result / diagnostic
+    2. Core physical / numerical / representation hypothesis (what bottleneck it resolves, what physical invariants or convergence properties hold, and why)
+    3. Minimum viable experiment / 1D-2D analytical or toy-3D pilot (cheapest falsifiable test, <= 2 GPU hours, plus which strong classical solver baseline it must beat)
+    4. Expected contribution type: new solver/discretization / neural-field+physics representation / hybrid neural-numerical method / theoretical guarantee / inverse-physics or diagnostic
     5. Risk level: LOW (likely works) / MEDIUM (50-50) / HIGH (speculative)
     6. Estimated effort: days / weeks / months
 

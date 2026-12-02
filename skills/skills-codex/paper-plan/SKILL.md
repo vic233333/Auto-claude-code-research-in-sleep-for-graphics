@@ -22,8 +22,8 @@ Generate a structured, section-by-section paper outline from: **$ARGUMENTS**
 ## Constants
 
 - **REVIEWER_MODEL = `gpt-6-astra`** — Model used via a secondary Codex agent for outline review. For `backend=codex`, use an OpenAI model.
-- **TARGET_VENUE = `ICLR`** — Default venue. User can override (e.g., `/paper-plan "topic" — venue: NeurIPS`). Supported: `ICLR`, `NeurIPS`, `ICML`, `CVPR`, `ACL`, `AAAI`, `ACM`, `IEEE_JOURNAL` (IEEE Transactions / Letters), `IEEE_CONF` (IEEE conferences).
-- **MAX_PAGES** — Page limit. For ML conferences: main body to Conclusion end (excluding references, appendix). ICLR=9, NeurIPS=9, ICML=8, AAAI=7 technical-content pages plus references unless the current AAAI CFP says otherwise. **For IEEE venues: references ARE included in page count.** IEEE journal Transactions ≈ 12-14 pages total, Letters ≈ 4-5 pages total; IEEE conference ≈ 5-8 pages total (including references).
+- **TARGET_VENUE = `SIGGRAPH`** — Default venue (ACM TOG / SIGGRAPH journal track). User can override (e.g., `/paper-plan "topic" — venue: NeurIPS` or `— venue: JCP`). Supported: `SIGGRAPH` / `ACM_TOG` (`acmtog` journal track with Page-1 `\begin{teaserfigure}`), `SIGGRAPH_CONF` (`sigconf` conference track), `EUROGRAPHICS` (`CGF` / `SCA` / `SGP`), `JCP` (`CMAME` / `SISC` numerical PDE journal), `CVPR` (also `ICCV` / `ECCV` / `3DV`), `NeurIPS`, `ICLR`, `ICML`, `IEEE_JOURNAL` (`IEEE TVCG`, `T-PAMI`, etc.), `IEEE_CONF`, `ACM`, `AAAI`, `ACL`.
+- **MAX_PAGES** — Page limit. For SIGGRAPH/TOG journal track: ~10–12 main content pages (+ references; verify CFP length-equivalence rules); SIGGRAPH conf / CVPR = 8; Eurographics/SCA/SGP = 9–10; NeurIPS = 9, ICLR = 9, ICML = 8; JCP/CMAME = 16–25 single-column preprint pages. **For IEEE venues (incl. TVCG): references ARE included in page count** (TVCG regular ≈ 12 pages).
 
 ## Inputs
 

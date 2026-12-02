@@ -89,20 +89,20 @@ spawn_agent:
 
     ## Audit Checklist
 
-    ### A. Ground Truth Provenance
-    For each evaluation script:
+    ### A. Ground Truth Provenance & Inverse Crime Check
+    For each evaluation / simulation benchmark script:
     1. Where does "ground truth" / "reference" / "target" come from?
-    2. Is it loaded from the DATASET, or generated/derived from MODEL OUTPUTS?
-    3. If derived: is it explicitly labeled as proxy evaluation?
-    4. Are official eval scripts used when available for this benchmark?
-    FAIL if: GT is derived from model outputs without explicit proxy labeling.
+    2. Is it loaded from analytical/MMS formulas, real capture datasets, or an independent high-resolution ($\ge 4\times$ finer) reference solver — or derived from MODEL OUTPUTS / a same-coarse-grid solve ("inverse crime")?
+    3. Is collocation PDE residual ever misreported as true solution error $\|u - u^\star\|_{L^2}$?
+    4. Are official eval scripts / standard classical reference solvers used when available?
+    FAIL if: GT is derived from model outputs or commits an undisclosed same-grid inverse crime, or PDE residual is reported as solution error.
 
-    ### B. Score Normalization
-    For each metric computation:
-    1. Is any metric divided by max/min/mean of the model's OWN output?
-    2. Are raw scores reported alongside any normalized scores?
-    3. Are any scores suspiciously close to 1.0 or 100%?
-    FAIL if: Normalization denominator comes from prediction statistics.
+    ### B. Score Normalization, Baseline Fairness & Timing Honesty
+    For each metric and runtime comparison:
+    1. Is any metric divided by max/min/mean of the model's OWN output, or plotted with per-method auto-scaled colorbars hiding error magnitude?
+    2. For speedup claims: is a GPU method compared against a single-threaded CPU Python baseline without disclosure, or timed without device synchronization (`cuda.synchronize` / `ti.sync` / `wp.synchronize`), or omitting offline dataset + training + per-scene warmup costs?
+    3. Are raw errors, physical invariants (energy drift, $\det\mathbf{F}\le 0$ inversions, penetration), and Accuracy-vs-Runtime tradeoffs reported honestly?
+    FAIL if: Normalization denominator comes from prediction statistics, or speedup claims rely on unsynchronized timers / undisclosed strawman baselines.
 
     ### C. Result File Existence
     For each claim in the paper/narrative:

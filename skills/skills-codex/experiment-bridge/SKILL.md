@@ -143,11 +143,11 @@ spawn_agent:
     [paste the experiment scripts or exact file paths plus relevant snippets]
 
     Check for:
-    1. Does the code correctly implement the method described in the proposal?
-    2. Are all hyperparameters from the plan reflected in the code?
-    3. Are there logic bugs: wrong loss, wrong data split, missing eval, leakage, metric mismatch?
-    4. Is the evaluation metric computed against ground truth, not another model's output?
-    5. Are seeds, result paths, logging, and failure handling sufficient for reproducible experiments?
+    1. Does the code correctly implement the continuous equations, boundary conditions, discretization/representation, and solver/training update described in the proposal?
+    2. Are all physical parameters ($E, \nu, \rho, \Delta t, h$, solver `rtol`/`atol`) and hyperparameters from the plan reflected in the code?
+    3. Are there logic or numerical bugs: wrong sign in stress/gradient/Laplacian, missing quadrature weights/Jacobian, wrong split, missing GPU sync (`torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()`) around timers, or reporting PDE residual as solution error?
+    4. **No Fake GT & No Inverse Crime**: Is evaluation computed against analytical/MMS solutions, dataset GT, or a $\ge 4\times$ higher-resolution reference solver — never another model's output or a same-coarse-grid solve?
+    5. Are seeds, solver tolerances, physical invariant logs (energy, $\det\mathbf{F}$, penetration), result paths, and failure handling sufficient for reproducible benchmarks?
 
     Output:
     - BLOCKING issues that must be fixed before deployment
