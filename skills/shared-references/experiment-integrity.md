@@ -21,12 +21,13 @@
 - ✅ Reporting relative $L_2$ / $H^1$ / $L_\infty$ solution error $\|u - u^\star\| / \|u^\star\|$ against independent ground truth
 - ✅ Using identical colormap bounds across all compared methods and reporting raw + relative metrics side by side
 
-### 3. Strawman Baselines & Unamortized Runtime Fraud
-- ❌ Comparing a GPU-accelerated neural/Taichi/Warp method against a single-threaded Python/NumPy CPU solver and claiming "$500\times$ speedup"
-- ❌ Artificially forcing an explicit baseline to take tiny $\Delta t$ instead of comparing against standard implicit/PCG/multigrid solvers, or evaluating speedup at $10\times$ worse error
-- ❌ Omitting offline dataset generation cost ($T_{\text{data}}$), network training GPU-hours ($T_{\text{train}}$), or per-scene INR/3DGS fitting time ($T_{\text{fit}}$) when claiming solver speedup
+### 3. Strawman Baselines & Runtime Disclosure
+- ❌ Comparing a GPU-accelerated neural/Taichi/Warp method against a single-threaded Python/NumPy CPU solver and claiming "$500\times$ speedup" without matched-hardware disclosure
+- ❌ Artificially forcing an explicit baseline to take tiny $\Delta t$ instead of comparing against standard implicit/PCG/multigrid solvers, or claiming speedup at $10\times$ worse accuracy without showing the accuracy–runtime tradeoff
+- ❌ Omitting offline dataset generation cost ($T_{\text{data}}$), network training GPU-hours ($T_{\text{train}}$), or per-scene INR/3DGS fitting time ($T_{\text{fit}}$) when reporting solver speedup
 - ❌ Timing GPU kernels without warm-up and explicit device synchronization (`torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()`)
-- ✅ Comparing Accuracy vs. Wall-Clock Time Pareto curves on matched hardware/precision with full offline + online cost breakdown
+- ✅ Offline training (e.g., neural operators, learned surrogates, foundation physics models) and per-scene optimization (e.g., NeRF, 3DGS, per-scene INRs/PINNs) are completely valid paradigms — simply report offline/fit costs separately and transparently alongside online inference latency ($t_{\text{step}}$)
+- ✅ Compare against strong paradigm-matched neural and/or classical baselines on matched hardware/precision with honest Accuracy vs. Wall-Clock Time tradeoffs
 
 ### 4. Phantom Results & Hidden Rollout Blow-Up
 - ❌ Claiming results from files that don't exist or functions never called
@@ -35,11 +36,11 @@
 - ❌ Applying unacknowledged post-process mesh smoothing, clamping, or shader changes only to "Ours" renders
 - ✅ Every claimed number and figure traces to an actual output file, full rollout horizon is reported honestly (including failure onset step if unstable), and rendering setups are identical across methods
 
-### 5. Insufficient Scope
+### 5. Insufficient Scope & Scope Misrepresentation
 - ❌ Reporting a 2-scene or 1D-only toy PDE pilot as "comprehensive physics evaluation"
-- ❌ Overfitting a single geometry / boundary condition and claiming "generalizable neural solver"
-- ❌ Using words like "unconditionally stable", "robust", "real-time at scale" without stress tests across stiffness, Courant numbers, geometries, and resolutions
-- ✅ Honestly label scope: "1D/2D MMS verification", "per-scene neural field", "pilot ($N=2$ scenes)", and state exact DoFs, resolutions, horizons, and seeds
+- ❌ Mislabeling a per-scene optimization result as a "zero-shot generalizable solver", or claiming "exact hard conservation" when only soft physics penalties are used without measuring violation
+- ❌ Using words like "unconditionally stable", "robust", "real-time at scale" without stress tests across relevant stiffness, Courant numbers, geometries, or resolutions
+- ✅ Per-scene neural fields (NeRF/3DGS/per-scene INRs) and soft physics-informed losses are completely valid when scoped honestly ("per-scene neural field", "physics-regularized surrogate with measured divergence residual X") and backed by exact DoFs, resolutions, horizons, and seeds
 
 ## Evaluation Types (must be declared)
 

@@ -1,6 +1,6 @@
 # Auto-claude-code-research-in-sleep for Graphics (ARIS-Graphics ⚔️🌙🎨)
 
-> 🎯 **计算机图形学 · 物理仿真模拟 · 神经场与物理仿真 · 神经数值方法 特化版** —— 面向 **SIGGRAPH / SIGGRAPH Asia / ACM TOG / Eurographics / SCA / SGP / JCP / CMAME / CVPR / NeurIPS** 全流程定制：连续介质与变分/PDE 推导、物理不变量守恒与无翻转/无穿透检验（$\det\mathbf{F}>0, d_{\text{pen}}=0$）、构造解（MMS）收敛阶与 GPU 经典求解器精度–耗时 Pareto 基准评测（`/solver-benchmark`）、首页 `\begin{teaserfigure}` LaTeX 模板，以及补充视频全流程合成与双盲审计（`/supplemental-video`）。
+> 🎯 **计算机图形学 · 物理仿真模拟 · 算子学习与科学机器学习 · 神经场与可微物理 · 神经数值方法 特化版** —— 面向 **SIGGRAPH / SIGGRAPH Asia / ACM TOG / Eurographics / SCA / SGP / JCP / CMAME / CVPR / NeurIPS / ICLR** 全流程定制，平等支持**经典数值仿真、混合神经–经典求解器、算子学习（Operator Learning）与神经代理模型、神经场/3DGS/可微物理以及生成式/RL 物理动力学**：兼顾数学/物理严谨性与现代 ML 范式，配套按范式自适应的数值/物理基准评测（`/solver-benchmark`）、首页 `\begin{teaserfigure}` LaTeX 模板与补充视频流水线（`/supplemental-video`）。
 
 <p align="center">
   <a href="https://huggingface.co/papers/2605.03042">

@@ -33,9 +33,14 @@ SOLVER_METRICS="skills/skills-codex/solver-benchmark/scripts/solver_metrics.py"
 
 Never eyeball convergence orders, energy drift percentages, or Pareto optimality in prose — compute them deterministically with `python3 "$SOLVER_METRICS"`.
 
-## Five Mandatory Benchmark Axes
+## Paradigm-Aware Benchmark Axes (Apply What Fits the Claim)
 
-### Axis 1: Analytical / Manufactured-Solution Convergence (MMS)
+Select the axes that match the project's research paradigm (see [`../shared-references/graphics-simulation-protocol.md`](../shared-references/graphics-simulation-protocol.md) §0):
+- **Classical / Hybrid PDE Solvers**: Axes 1, 2, 3, 4, 5.
+- **Operator Learning & Learned Physics Surrogates** (FNO, DeepONet, Geo-FNO, MeshGraphNets, Transformers, PDE foundation models): Axes 2 (relevant physics/rollout metrics), 3 (strong neural operator baselines + classical Pareto with many-query amortization context), 4 (OOD geometry/BC/resolution transfer), 5; Axis 1 is optional (use resolution-invariance / mesh-refinement stability where analytical GT is unavailable).
+- **Neural Fields, 3DGS, PINNs & Inverse Physics**: Axes 2 (Eikonal/geometry/physics consistency), 3 (neural-field/PINN baselines + fit & query latency), 4 (wild geometry / sparse noisy observations), 5; Axis 1 when analytical PDE GT exists.
+
+### Axis 1: Analytical / Manufactured-Solution Convergence (MMS) *(Primary for PDE Discretizations & Solvers; Optional for Data-Driven / Capture Tasks)*
 
 1. Choose an analytical exact solution $u^\star(\mathbf{x}, t)$ (or plug a smooth non-polynomial manufactured ansatz into the PDE operator $\mathcal{N}[u^\star] = f$ to obtain exact forcing $f$ and boundary data $g$).
 2. Evaluate spatial refinement $h \in \{h_0, h_0/2, h_0/4, h_0/8\}$ (or temporal refinement $\Delta t$) against $u^\star$ (never on a same-grid discrete proxy — no inverse crime!).
@@ -59,11 +64,13 @@ Hard red flags:
 - **Contact tunneling / interpenetration** (`max_penetration > 0`) when claiming intersection-free simulation
 - **Spurious energy injection** in dissipative/conservative integrators leading to late-horizon blow-up
 
-### Axis 3: Fair Classical Baselines & Accuracy–Runtime Pareto Frontier
+### Axis 3: Fair Baselines (Neural & Classical) & Accuracy–Runtime Pareto Frontier
 
-Compare against **strong, GPU-accelerated or C++/SIMD classical solvers** (e.g., Taichi / NVIDIA Warp PCG, cuSPARSE / AMGCL, CHOLMOD, PolyFEM, IPC Toolkit, JAX-CFD) across multiple resolution/tolerance operating points.
+Compare against **strong paradigm-matched baselines**:
+- **Strong neural / ML baselines** (e.g., FNO, DeepONet, Geo-FNO, MeshGraphNets, Transolver, U-Net/DiT, prior neural fields / 3DGS / PINNs) at matched data/parameter/compute budgets, AND
+- **Strong, GPU-accelerated or C++/SIMD classical solvers** (e.g., Taichi / NVIDIA Warp PCG, cuSPARSE / AMGCL, CHOLMOD, PolyFEM, IPC Toolkit, JAX-CFD) across multiple resolution/tolerance operating points whenever forward solver speedup or numerical accuracy vs. classical methods is claimed.
 
-Ensure GPU timings synchronize properly (`torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()`) after warm-up iterations, and record all offline + warmup + online costs:
+Ensure GPU timings synchronize properly (`torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()`) after warm-up iterations, and record all offline + warmup + online costs transparently (note: offline training is expected and legitimate for operator learning and many-query surrogates — `breakeven_steps` simply quantifies the amortization regime honestly):
 
 ```bash
 python3 "$SOLVER_METRICS" pareto results/pareto_methods.json --reference "Classical-GPU-PCG-Fine"
@@ -72,7 +79,7 @@ python3 "$SOLVER_METRICS" pareto results/pareto_methods.json --reference "Classi
 Report:
 - Which operating points lie on the **Pareto frontier** (`step_ms` vs. `error`)
 - **Speedup at iso-accuracy** and **error reduction at iso-runtime**
-- **Offline training + data generation + per-scene fit cost** and **`breakeven_steps`** ($N_{\text{break-even}}$) required to amortize neural overhead
+- **Offline training + data generation + per-scene fit cost** and **`breakeven_steps`** ($N_{\text{break-even}}$) or many-query workload context
 - Peak GPU VRAM (GB) and total DoFs / vertices / particles / network parameters
 
 ### Axis 4: Stress Tests & Out-of-Distribution Generalization
@@ -98,11 +105,11 @@ spawn_agent:
     - Benchmark report: SOLVER_BENCHMARK_REPORT.md
 
     Verify:
-    1. No inverse crime: how is ground truth computed vs evaluated discretizations?
-    2. Baseline fairness: are classical baselines running on matched hardware/precision with idiomatic tolerances and synchronized GPU timing?
-    3. Amortization honesty: are dataset generation, training, and per-scene warmup times reported alongside step_ms?
-    4. Physical validity: do long-horizon rollouts preserve energy/momentum bounds, det(F) > 0, and non-penetration?
-    5. Missing stress regime: what single test would a hostile SIGGRAPH or JCP reviewer demand?
+    1. No inverse crime: how is ground truth computed vs evaluated discretizations or benchmark splits?
+    2. Baseline fairness: are paradigm-matched neural/operator baselines and/or classical baselines running on matched hardware/precision with idiomatic settings and synchronized GPU timing?
+    3. Transparent cost disclosure: are dataset generation, training, and per-scene warmup times reported clearly alongside step_ms (without unfairly penalizing valid amortized many-query paradigms)?
+    4. Physical validity (proportional to claims): do rollouts preserve claimed energy/momentum bounds, det(F) > 0, non-penetration, or stability horizons?
+    5. Missing stress regime: what single OOD, resolution, stiffness, or geometry test would most strengthen this benchmark?
 ```
 
 ## Output Artifact

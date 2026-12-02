@@ -26,7 +26,7 @@ End-to-end pipelines that chain many sub-skills. Most users start here.
 |---|---|---|
 | [`/research-pipeline`](../skills/research-pipeline/SKILL.md) | **Full chain** — Workflow 1 → 1.5 → 2 → 3, from research direction to submission-ready paper | Codex MCP, LaTeX, GPU |
 | [`/idea-discovery`](../skills/idea-discovery/SKILL.md) | **Workflow 1** — research-lit → idea-creator → novelty-check → research-review → research-refine-pipeline | Codex MCP |
-| [`/idea-discovery-graphics`](../skills/idea-discovery-graphics/SKILL.md) | **Workflow 1 for Computer Graphics, Physics Simulation, Neural Fields & Neural Numerical Methods** — PDE/representation/invariant framing + 1D/2D MMS pilot design + classical-solver novelty & SIGGRAPH/TOG/JCP review | Codex MCP |
+| [`/idea-discovery-graphics`](../skills/idea-discovery-graphics/SKILL.md) | **Workflow 1 for Computer Graphics, Physics Simulation, Operator Learning, Neural Fields & Neural Numerical Methods** — paradigm-neutral framing (classical, hybrid, operator learning, neural fields/3DGS, generative/RL physics) + fast pilot design + classical+modern novelty & SIGGRAPH/TOG/JCP/NeurIPS review | Codex MCP |
 | [`/idea-discovery-robot`](../skills/idea-discovery-robot/SKILL.md) | Workflow 1 adapter for robotics / embodied AI — robotics-aware literature survey + benchmark-anchored ideation | Codex MCP |
 | [`/experiment-bridge`](../skills/experiment-bridge/SKILL.md) | **Workflow 1.5** — read experiment plan → implement code → sanity check → deploy to GPU → collect initial results | GPU (local / remote / Vast / Modal) |
 | [`/auto-review-loop`](../skills/auto-review-loop/SKILL.md) | **Workflow 2** — autonomous review → fix → re-review until positive or max rounds; uses Codex MCP reviewer | Codex MCP |

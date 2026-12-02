@@ -267,7 +267,7 @@ Read these before invoking review-related or audit-class skills:
 | [`citation-discipline.md`](skills/shared-references/citation-discipline.md) | Citation rules |
 | [`effort-contract.md`](skills/shared-references/effort-contract.md) | Effort level specifications |
 | [`writing-principles.md`](skills/shared-references/writing-principles.md) | Writing standards |
-| [`graphics-simulation-protocol.md`](skills/shared-references/graphics-simulation-protocol.md) | Continuous-to-discrete/neural PDE separation, physical invariants, fair GPU classical solver Pareto, visual/temporal standards |
+| [`graphics-simulation-protocol.md`](skills/shared-references/graphics-simulation-protocol.md) | Paradigm-balanced protocol for classical/hybrid solvers, operator learning & surrogates, neural fields/3DGS, and generative physics |
 | [`venue-checklists.md`](skills/shared-references/venue-checklists.md) | Venue formatting (SIGGRAPH / ACM TOG, Eurographics, JCP / CMAME, CVPR, NeurIPS, ICLR, ICML, IEEE TVCG) |
 
 ## Research Wiki (Optional)

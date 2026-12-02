@@ -186,16 +186,16 @@ Map the research area to understand what exists and where the gaps are.
    - Read abstracts and introductions of the top 10-15 papers
 
 2. **Build a landscape map**:
-   - Group papers by physical governing equation, spatial/neural representation, and solver/time-integration regime
+   - Group papers by physical/geometric task, paradigm (classical solver, hybrid, operator learning / learned surrogate, neural field / 3DGS / PINN, generative / RL physics), and representation/backbone
    - Identify what has been tried and what hasn't
-   - Note recurring limitations mentioned in "Limitations & Future Work" sections (e.g., element inversion, spectral bias, per-scene training cost, contact tunneling, memory scaling)
+   - Note recurring limitations mentioned in "Limitations & Future Work" sections (e.g., element inversion, spectral bias, rollout drift, OOD geometry/BC drop, data/training cost, contact tunneling, memory scaling)
    - Flag any open problems explicitly stated by multiple papers
 
 3. **Identify structural gaps**:
    - Discretization / representation duality (e.g., methods restricted to uniform grids that break on wild meshes, codimensional shells, or topology changes)
-   - Physical invariants & guarantees violated by current neural/classical approaches (energy drift, $\det\mathbf{F}\le 0$, penetration, divergence error, lack of $\mathrm{SO}(3)$ objectivity)
-   - Classical-vs-neural Accuracy–Runtime Pareto gaps (where neural methods are slower at high precision or classical solvers stall under extreme stiffness/contact)
-   - Scaling & OOD regimes that haven't been explored (long-horizon rollouts, high $\mathrm{Re}$/stiffness ratios, zero-shot geometry/BC transfer)
+   - Physical consistency & stability gaps (energy drift, $\det\mathbf{F}\le 0$, penetration, divergence error, autoregressive rollout blow-up, lack of $\mathrm{SO}(3)$ equivariance)
+   - Generalization, amortization & Accuracy–Runtime Pareto gaps (many-query/inverse-design speed, OOD geometry/BC/resolution transfer, data efficiency, stiff contact bottlenecks)
+   - Scaling & multi-physics regimes that haven't been explored (long-horizon rollouts, high $\mathrm{Re}$/stiffness ratios, multi-physics foundation models, generative 4D dynamics)
    - Diagnostic questions that nobody has measured rigorously
 
 ### Phase 1.5: Parallel lens fan-out (Tier-aware) — breadth, not verdict
@@ -316,11 +316,11 @@ Bundle contents:
     Key gaps identified:
     [write the Phase-1 gap summary into this bundle file]
 
-    Generate 8-12 concrete research ideas. For each idea:
+    Generate 8-12 concrete research ideas across relevant paradigms (do NOT artificially exclude operator learning, learned surrogates, PINNs, neural fields/3DGS, generative/RL physics, hybrid solvers, or classical numerical methods unless the user explicitly restricted scope). For each idea:
     1. One-sentence summary
-    2. Core physical / numerical / representation hypothesis (what bottleneck it resolves, what physical invariants or convergence properties hold, and why)
-    3. Minimum viable experiment / 1D-2D analytical or toy-3D pilot (cheapest falsifiable test, <= 2 GPU hours, plus which strong classical solver baseline it must beat)
-    4. Expected contribution type: new solver/discretization / neural-field+physics representation / hybrid neural-numerical method / theoretical guarantee / inverse-physics or diagnostic
+    2. Core physical, algorithmic, or ML hypothesis (what bottleneck it resolves, why the chosen architecture/representation/discretization works, and what physical or generalization properties hold)
+    3. Minimum viable experiment / fast pilot (cheapest falsifiable test, <= 2 GPU hours — e.g., 1D/2D PDE split, toy 3D scene, or small benchmark — plus the strongest paradigm-matched neural and/or classical baselines)
+    4. Expected contribution type: operator learning / learned surrogate / neural-field+physics / generative or RL physics / hybrid neural-classical solver / classical discretization / theoretical guarantee / inverse-physics or diagnostic
     5. Risk level: LOW (likely works) / MEDIUM (50-50) / HIGH (speculative)
     6. Estimated effort: days / weeks / months
 

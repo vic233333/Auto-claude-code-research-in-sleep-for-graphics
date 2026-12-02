@@ -129,13 +129,13 @@ spawn_agent:
     200 words. Your goal is to write the worst-case rejection memo a senior
     SIGGRAPH / TOG committee member or NeurIPS / JCP area chair would produce after reading the paper.
 
-    Focus on these axes (pick the most damaging combination, do not list all):
-    1. Classical-solver / Accuracy–Runtime Pareto failure: would a standard GPU/C++ classical solver (IPC, AMG-PCG, MPM, WoS, spectral) beat this in accuracy-time once training/warmup cost or hardware asymmetry is accounted for?
-    2. Physical invariant / discretization / theorem invalidity: are central guarantees (conservation, stability, det(F)>0, collision-free, convergence order, or theorems) unproved, violated by soft penalties, or broken at long rollouts?
-    3. Assumption-vs-claim mismatch: does the body silently retreat to a toy regime (smooth 2D grid, single-scene overfit, linear material, small deformation) while the title/abstract sell general 3D physics?
-    4. Missing proof or numerical obligations: is a key lemma, quadrature/boundary term, or limit order in (h, dt, Re, stiffness, network width) unaddressed?
-    5. Claim-vs-evidence / visual-artifact gap: does empirical or visual evidence miss wild geometry, stiff contact, high-frequency detail, or temporal stability?
-    6. Scope overclaim or disguised classical rediscovery: does neural jargon repackage a standard numerical technique without unlocking a genuinely new capability?
+    Focus on these axes (pick the most damaging combination relevant to this paper's paradigm, do not list all):
+    1. Theorem, formulation, or claimed-invariant invalidity: are central theorems actually proved as stated, or are claimed physical guarantees (conservation, stability, det(F)>0, collision-free, convergence order) unproved or contradicted by results?
+    2. Baseline & cost fairness: do strong paradigm-matched neural/operator/generative AND/OR GPU/C++ classical baselines match or beat this under fair hardware, data, and transparent cost accounting?
+    3. Assumption-vs-claim mismatch: does the body silently retreat to a narrower regime (e.g., 2D toy setting, in-distribution only, linear material, narrow assumptions) than the title/abstract advertise?
+    4. Missing proof, scaling, or numerical obligations: is a fundamental lemma, limit order (in K/n/d/h/dt/Re), boundary/quadrature term, or OOD/long-horizon check missing?
+    5. Claim-vs-evidence / visual-artifact gap: is the empirical, generalization, or visual/temporal evidence too narrow to support the breadth of the headline takeaway?
+    6. Scope overclaim or novelty overlap: does the title or abstract oversell what the body establishes, or duplicate existing classical/ML methods without demonstrating a clear gain?
 
     ## Constraints
     - Approximately 200 words total (do NOT exceed 250).

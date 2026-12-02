@@ -71,11 +71,11 @@ class SolverMetricsTest(unittest.TestCase):
                 "device": "gpu",
                 "precision": "fp32",
             },
-            {"name": "Soft-PINN", "error": 5e-2, "step_ms": 150.0, "train_hours": 2.0, "device": "gpu", "precision": "fp32"},
+            {"name": "Dominated-Baseline", "error": 5e-2, "step_ms": 150.0, "train_hours": 2.0, "device": "gpu", "precision": "fp32"},
         ]
         res = self.sm.analyze_pareto(methods, reference_name="GPU-PCG")
         self.assertIn("Neural-Precond-PCG", res["pareto_frontier"])
-        self.assertNotIn("Soft-PINN", res["pareto_frontier"])
+        self.assertNotIn("Dominated-Baseline", res["pareto_frontier"])
         by_name = {m["name"]: m for m in res["methods"]}
         self.assertAlmostEqual(by_name["Neural-Precond-PCG"]["speedup_vs_ref"], 5.0)
         # 3600s / 0.08s saved per step = 45000 steps

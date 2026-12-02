@@ -63,13 +63,13 @@ Do not exceed `MAX_PRIMARY_CLAIMS` unless the paper truly has multiple inseparab
 
 ### Phase 2: Build the Experimental Storyline
 
-Design the paper around a compact set of experiment blocks (aligned with [`../shared-references/graphics-simulation-protocol.md`](../shared-references/graphics-simulation-protocol.md) and `/solver-benchmark`). Default to the following blocks and delete any that are not needed:
+Design the paper around a compact set of experiment blocks (aligned with [`../shared-references/graphics-simulation-protocol.md`](../shared-references/graphics-simulation-protocol.md) and `/solver-benchmark` where numerical/solver metrics apply). Default to the following paradigm-adaptive blocks and delete any that are not needed:
 
-1. **Analytical / MMS verification & physical invariants** — does the discretization/representation converge as expected ($h, \Delta t \to 0$) and preserve energy/momentum, $\det(\mathbf{F})>0$, non-penetration, or divergence-free constraints over long rollouts?
-2. **Main anchor & Accuracy–Runtime Pareto benchmark** — does the method beat strong GPU/C++ classical solvers (e.g., Taichi/Warp PCG, IPC, MPM, PolyFEM, AMGCL, WoS) and prior neural baselines on capability or Error vs. Wall-Clock Time (including offline training / per-scene fitting cost)?
-3. **Novelty & representation isolation** — does the dominant numerical/neural mechanism itself drive the gain?
-4. **Simplicity / hybrid necessity check** — why is the neural or hybrid component better than a tuned coarse classical solver, simpler polynomial/grid basis, or smaller formulation?
-5. **Stress tests, OOD generalization & visual/temporal diagnosis** — wild CAD/Thingi10K geometry, extreme stiffness/$\mathrm{Re}$/CFL, $5\times$–$10\times$ rollout horizons, wireframe/error-heatmap slices, and honest failure boundaries.
+1. **Main anchor result** — validates the core capability, accuracy/quality, or Accuracy–Runtime Pareto against strong **paradigm-matched baselines** (strong neural operators / surrogates / neural fields / generative baselines AND/OR GPU/C++ classical solvers such as Taichi/Warp PCG, IPC, MPM, PolyFEM, AMGCL, WoS as relevant to the claims, with offline training / fit costs disclosed transparently).
+2. **Verification & physical/structural consistency** — matched to the paradigm: analytical/MMS refinement convergence and physical invariants ($\det\mathbf{F}>0$, energy, momentum, non-penetration) for solvers/simulators; OOD geometry/BC/resolution transfer and rollout stability for operator learning / learned surrogates; geometry + appearance + temporal consistency for neural fields / 3DGS / generative physics.
+3. **Novelty & mechanism isolation** — isolates the dominant architectural, learning, representation, or numerical contribution.
+4. **Simplicity & design necessity check** — compares against natural simpler ML or classical alternatives to confirm the core mechanism earns its keep.
+5. **Stress tests, scaling & visual/temporal diagnosis** — wild CAD/Thingi10K geometry, extreme stiffness/$\mathrm{Re}$/CFL, $2\times$–$5\times$ rollout horizons, data/resolution scaling, wireframe/error-heatmap slices, and honest failure boundaries.
 
 For each block, decide whether it belongs in:
 

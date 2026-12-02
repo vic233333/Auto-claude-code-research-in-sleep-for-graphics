@@ -28,7 +28,7 @@ Four principles dominate this skill:
 1. **Do not lose the original problem.** Freeze an immutable **Problem Anchor** and reuse it in every round.
 2. **The smallest adequate mechanism wins.** Prefer the minimal mathematical/numerical/neural intervention that directly fixes the bottleneck.
 3. **One paper, one dominant contribution.** Prefer one sharp thesis plus at most one supporting contribution.
-4. **Physical structure and neural representations are priors, not decorations.** Combine continuous physical structure (variational principles, conservation laws, $\mathrm{SO}(3)$ objectivity, elliptic/hyperbolic PDE properties, classical solvers/preconditioners) with modern neural representations (INRs / SIREN / HashGrids, 3DGS / RBF kernels, Neural Operators, Differentiable Simulation, Monte Carlo WoS, or generative priors) concretely where each resolves the bottleneck — never bolt on neural modules where a 10-line classical solver wins.
+4. **Physical structure and ML leverage are both first-class priors, not decorations.** Combine physical/numerical structure (variational principles, conservation laws, symmetries, classical solvers/preconditioners) and modern ML/neural methods (Operator Learning — FNO/DeepONet/MeshGraphNets/Transformers, Neural Fields / SIREN / HashGrids / 3DGS, PINNs & physics-informed losses, Differentiable Physics, Diffusion/Flow generative priors, RL/control) concretely wherever they resolve the anchored bottleneck — never artificially ban learning-based approaches, and never bolt on unmotivated modules.
 
 ```
 User input (PROBLEM + vague APPROACH)
@@ -349,22 +349,23 @@ mcp__codex__codex:
 Bundle contents:
 
 ```
-    You are a senior Computer Graphics, Physics Simulation & Numerical PDE reviewer for a top venue (SIGGRAPH / ACM TOG / Eurographics / JCP / NeurIPS).
+    You are a senior Computer Graphics, Physics Simulation, and Scientific ML reviewer for a top venue (SIGGRAPH / ACM TOG / Eurographics / JCP / CVPR / NeurIPS / ICLR).
     This is an early-stage, method-first research proposal.
 
     Your job is NOT to reward extra modules, contribution sprawl, or a giant benchmark checklist.
     Your job IS to stress-test whether the proposed method:
-    (1) still solves the original anchored physical / geometric / numerical bottleneck,
-    (2) specifies continuous governing equations, discretization / neural field representation, boundary conditions, and time-integration / solver coupling concretely enough to implement,
-    (3) presents a focused, elegant contribution that beats strong GPU/C++ classical solvers on capability or the Accuracy-Runtime Pareto frontier,
-    (4) enforces or respects physical invariants (conservation/dissipation, det(F)>0, non-penetration, SO(3) objectivity, divergence-free structure) rather than hiding behind brittle soft-loss weights.
+    (1) still solves the original anchored physical, geometric, numerical, or learning bottleneck,
+    (2) specifies its formulation (governing physics or data regime, architecture / discretization / representation, training or solver coupling) concretely enough to implement,
+    (3) presents a focused, elegant contribution that advances the state of the art against strong paradigm-matched baselines (strong neural/operator/generative baselines AND/OR GPU/C++ classical solvers as relevant to the claim),
+    (4) handles physical constraints, generalization scope (per-scene vs. amortized OOD), and evaluation honestly.
 
     Review principles:
-    - Prefer the smallest adequate mathematical/numerical/neural mechanism over a larger system.
-    - Penalize parallel contributions or soft-penalty loss soup that make the paper unfocused or numerically fragile.
-    - If a hybrid classical-neural route (e.g. neural preconditioner, subspace INR, divergence-free ansatz, Walk-on-Spheres caching) or pure numerical insight would clearly produce a stronger paper, say so concretely.
-    - If the proposal is already clean and physically grounded, do NOT force trendy architectures.
-    - Do not ask for extra experiments unless they are needed to prove convergence, physical validity, or Pareto advantage.
+    - Prefer the smallest adequate mathematical, numerical, or ML mechanism over a bloated system.
+    - Penalize parallel contributions or unmotivated extra modules/losses that make the paper unfocused.
+    - **Paradigm neutrality**: Do NOT ban or reflexively reject operator learning (FNO/DeepONet/GNN/Transformer operators), learned physics surrogates, PINNs, soft physics losses, generative/diffusion physics, RL control, or per-scene neural fields — evaluate each paradigm on the claims it makes and the baselines appropriate to it.
+    - If a cleaner learning-based, hybrid neural–classical, or classical numerical route would clearly produce a stronger paper for this Problem Anchor, say so concretely with reasons.
+    - If the proposal is already clean and well-motivated, do NOT force trendy architectures or irrelevant classical/ML detours.
+    - Do not ask for extra experiments unless they are needed to prove the core claims.
 
     Read the Problem Anchor first. If your suggested fix would change the problem being solved,
     call that out explicitly as drift instead of treating it as a normal revision request.

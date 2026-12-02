@@ -1,6 +1,6 @@
 # Auto-claude-code-research-in-sleep for Graphics (ARIS-Graphics ⚔️🌙🎨)
 
-> 🎯 **Computer Graphics · Physics-Based Simulation · Neural Fields & Differentiable Physics · Neural Numerical Methods Edition** — deeply adapted for **SIGGRAPH / SIGGRAPH Asia / ACM TOG / Eurographics / SCA / SGP / JCP / CMAME / CVPR / NeurIPS** research workflows: continuous-to-discrete/neural PDE derivations, physical invariants ($\det\mathbf{F}>0$, non-penetration, conservation), MMS convergence & GPU classical-vs-neural Pareto benchmarking (`/solver-benchmark`), Page-1 `\begin{teaserfigure}` LaTeX templates, and submission-ready rollout videos (`/supplemental-video`).
+> 🎯 **Computer Graphics · Physics-Based Simulation · Operator Learning & Physics-ML · Neural Fields & Differentiable Physics · Neural Numerical Methods Edition** — adapted for **SIGGRAPH / SIGGRAPH Asia / ACM TOG / Eurographics / SCA / SGP / JCP / CMAME / CVPR / NeurIPS / ICLR** workflows across classical, hybrid, operator-learning, neural-field/3DGS, and generative/RL physics paradigms: PDE & ML formulation rigor, paradigm-aware verification (`/solver-benchmark`), Page-1 `\begin{teaserfigure}` LaTeX templates, and submission-ready rollout videos (`/supplemental-video`).
 
 <p align="center">
   <a href="https://huggingface.co/papers/2605.03042">

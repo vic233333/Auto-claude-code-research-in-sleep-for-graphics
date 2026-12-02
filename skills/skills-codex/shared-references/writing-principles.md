@@ -423,11 +423,11 @@ $\nabla \cdot \mathbf{u}$, $\nabla \times \boldsymbol{\psi}$, $\Delta u$, $\det(
 
 ### Continuous → Discrete → Neural Separation Rule
 
-In simulation, neural-field, and neural-PDE methods sections, **never mix continuous physics, spatial discretization, and neural training losses in a single muddled subsection**:
+In simulation, neural-field, and neural-PDE methods sections, **clearly distinguish continuous physics, discrete/neural representation, and solver or training objectives** rather than mixing them ambiguously in a single subsection:
 
-1. **Continuous Formulation**: state the PDE, boundary/initial conditions, or variational energy functional and physical invariants in continuous form first.
-2. **Spatial / Neural Representation**: define how the field or geometry is parameterized (FEM/MPM/grid basis vs. SIREN/HashGrid/3DGS/Neural Operator) and whether boundary conditions or constraints (e.g., $\nabla \cdot \mathbf{u} = 0$, $\mathrm{SO}(3)$ invariance) hold **by construction** or via **weak/penalty enforcement**.
-3. **Time Integration / Solver / Optimization**: give the discrete update rule, quadrature scheme, linear/nonlinear solver, or training objective with explicit complexity and memory cost.
+1. **Problem & Continuous Formulation**: state the PDE, boundary/initial conditions, variational energy functional, or physical data/observation setting first.
+2. **Spatial / Neural / Operator Representation**: define how the field, geometry, or operator is parameterized (FEM/MPM/grid basis, SIREN/HashGrid/3DGS, Neural Operator FNO/DeepONet/GNN/Transformer, or generative/latent dynamics) and state clearly whether constraints (e.g., $\nabla \cdot \mathbf{u} = 0$, $\mathrm{SO}(3)$ equivariance) hold **by construction** or via **soft regularization/loss**.
+3. **Time Integration / Solver / Training & Inference**: give the discrete update rule, solver, or training objective (data loss, physics-informed loss, rollout curriculum, quadrature) with explicit complexity and memory cost. (Learning-centric operator-learning or generative-physics papers may naturally emphasize Layers 2–3 while keeping Layer 1 concise and unambiguous.)
 
 ### Common Mathematical Writing Mistakes
 

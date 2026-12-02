@@ -40,7 +40,7 @@ If a source is unavailable, say so clearly and continue with the available sourc
 
 Every round, read WandB first when configured. If WandB is unreachable, read the fallback logs. Inspect at least:
 
-- Training loss / variational energy / PDE residual trend over recent checkpoints or steps.
+- Training loss trend (data loss, variational energy, and/or PDE residual) over recent checkpoints or steps without one loss term stalling or collapsing another.
 - Held-out solution / visual / geometric eval metrics (relative $L_2$/$H^1$ error, PSNR/SSIM/Chamfer, Eikonal error) — watch for PDE residual dropping while true solution error stagnates or rises.
 - Physical rollout stability (when running physics simulation / neural-PDE rollouts): energy blow-up $E(t)$, element inversions ($\det\mathbf{F} \le 0$), contact penetration spikes, or Newton/PCG iteration stalls.
 - NaN or Inf in loss, physical fields, gradients, activations, or logged metrics.

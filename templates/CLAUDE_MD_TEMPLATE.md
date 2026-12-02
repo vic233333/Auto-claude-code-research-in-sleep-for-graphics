@@ -25,12 +25,12 @@ last_updated: ""     # YYYY-MM-DD HH:mm — auto-updated by skills on every outp
 
 ## Physical Invariants & Project Constraints
 
-- {e.g., Must preserve det(F) > 0 and zero contact interpenetration across 5x rollout horizon}
-- {e.g., Must beat GPU PCG/AMG baseline at matched relative L2 error, disclosing training/fit time}
+- {e.g., Relevant invariants or evaluation targets: det(F) > 0, OOD geometry/BC generalization, temporal coherence, or matched-hardware Pareto}
+- {e.g., Paradigm-matched baselines (neural operators / neural fields / generative models and/or GPU/C++ classical solvers), with offline training / fit costs disclosed transparently}
 
 ## Non-Goals
 
-- {e.g., Soft-penalty loss tuning without classical solver comparison; single-scene overfitting}
+- {Explicitly list any out-of-scope directions or constraints — leave blank if open to classical, hybrid, operator-learning, neural-field, and generative approaches}
 
 ## Compute Budget
 

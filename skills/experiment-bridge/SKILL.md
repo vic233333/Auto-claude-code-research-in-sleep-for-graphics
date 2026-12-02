@@ -149,7 +149,7 @@ mcp__codex__codex:
     2. Are all physical parameters ($E, \nu, \rho, \Delta t, h$, solver `rtol`/`atol`) and hyperparameters from the plan reflected in the code?
     3. Are there any logic or numerical bugs (wrong sign in stress/gradient/Laplacian, missing quadrature weights/Jacobian $|\det J|$, wrong data split, missing warm-up + `torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()` before wall-clock timing)?
     4. Is the evaluation metric computed correctly (true relative $L_2$/$H^1$/Chamfer/PSNR solution error, NOT just collocation PDE residual; plus physical invariants like energy $E(t)$, $\det(\mathbf{F})$, penetration)?
-    5. **CRITICAL (No Fake GT & No Inverse Crime): Does evaluation use analytical/MMS exact solutions, real capture GT, or a substantially higher-resolution ($\ge 4\times$) independent reference solver — NEVER another neural model's output or a same-coarse-grid solve as ground truth?**
+    5. **CRITICAL (No Fake GT & No Inverse Crime): Does evaluation use official benchmark dataset ground truth (e.g., PDEBench, MeshGraphNets, real multi-view/mocap captures), analytical/MMS exact solutions, or a substantially higher-resolution ($\ge 4\times$) independent reference solver — NEVER another evaluated model's output or an undisclosed same-coarse-grid solve as ground truth?**
     6. Any potential issues (OOM risk, fp32 precision floor saturation, element inversion / CFL blow-up, CPU-vs-GPU baseline hardware mismatch, missing seeds)?
 
     For each issue found, specify: CRITICAL / MAJOR / MINOR and the exact fix.

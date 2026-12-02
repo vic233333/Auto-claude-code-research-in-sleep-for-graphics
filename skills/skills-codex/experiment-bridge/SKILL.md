@@ -146,7 +146,7 @@ spawn_agent:
     1. Does the code correctly implement the continuous equations, boundary conditions, discretization/representation, and solver/training update described in the proposal?
     2. Are all physical parameters ($E, \nu, \rho, \Delta t, h$, solver `rtol`/`atol`) and hyperparameters from the plan reflected in the code?
     3. Are there logic or numerical bugs: wrong sign in stress/gradient/Laplacian, missing quadrature weights/Jacobian, wrong split, missing GPU sync (`torch.cuda.synchronize()` / `ti.sync()` / `wp.synchronize()`) around timers, or reporting PDE residual as solution error?
-    4. **No Fake GT & No Inverse Crime**: Is evaluation computed against analytical/MMS solutions, dataset GT, or a $\ge 4\times$ higher-resolution reference solver — never another model's output or a same-coarse-grid solve?
+    4. **No Fake GT & No Inverse Crime**: Is evaluation computed against official benchmark dataset GT (e.g., PDEBench, MeshGraphNets, real captures), analytical/MMS solutions, or a $\ge 4\times$ higher-resolution reference solver — never another evaluated model's output or an undisclosed same-coarse-grid solve?
     5. Are seeds, solver tolerances, physical invariant logs (energy, $\det\mathbf{F}$, penetration), result paths, and failure handling sufficient for reproducible benchmarks?
 
     Output:

@@ -92,16 +92,16 @@ spawn_agent:
     ### A. Ground Truth Provenance & Inverse Crime Check
     For each evaluation / simulation benchmark script:
     1. Where does "ground truth" / "reference" / "target" come from?
-    2. Is it loaded from analytical/MMS formulas, real capture datasets, or an independent high-resolution ($\ge 4\times$ finer) reference solver — or derived from MODEL OUTPUTS / a same-coarse-grid solve ("inverse crime")?
+    2. Is it loaded from official benchmark datasets (e.g., PDEBench, MeshGraphNets, real capture/mocap datasets), analytical/MMS formulas, or an independent high-resolution ($\ge 4\times$ finer) reference solver — or derived from MODEL OUTPUTS / an undisclosed same-coarse-grid solve ("inverse crime")?
     3. Is collocation PDE residual ever misreported as true solution error $\|u - u^\star\|_{L^2}$?
-    4. Are official eval scripts / standard classical reference solvers used when available?
+    4. Are official eval scripts / standard reference solvers used when available?
     FAIL if: GT is derived from model outputs or commits an undisclosed same-grid inverse crime, or PDE residual is reported as solution error.
 
     ### B. Score Normalization, Baseline Fairness & Timing Honesty
     For each metric and runtime comparison:
     1. Is any metric divided by max/min/mean of the model's OWN output, or plotted with per-method auto-scaled colorbars hiding error magnitude?
-    2. For speedup claims: is a GPU method compared against a single-threaded CPU Python baseline without disclosure, or timed without device synchronization (`cuda.synchronize` / `ti.sync` / `wp.synchronize`), or omitting offline dataset + training + per-scene warmup costs?
-    3. Are raw errors, physical invariants (energy drift, $\det\mathbf{F}\le 0$ inversions, penetration), and Accuracy-vs-Runtime tradeoffs reported honestly?
+    2. For speedup claims: is a GPU method compared against a single-threaded CPU Python baseline without disclosure, or timed without device synchronization (`cuda.synchronize` / `ti.sync` / `wp.synchronize`), or hiding offline training / per-scene fitting costs instead of disclosing them separately alongside online inference time?
+    3. Are raw errors, claimed physical invariants (energy drift, $\det\mathbf{F}\le 0$ inversions, penetration), and Accuracy-vs-Runtime tradeoffs reported honestly?
     FAIL if: Normalization denominator comes from prediction statistics, or speedup claims rely on unsynchronized timers / undisclosed strawman baselines.
 
     ### C. Result File Existence

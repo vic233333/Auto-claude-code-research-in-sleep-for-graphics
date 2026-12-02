@@ -89,10 +89,10 @@ mcp__codex__codex:
     assumption that the work is broken somewhere — your job is to find where.
     Be adversarial. Trust nothing the author tells you — verify everything
     yourself. Identify:
-    1. Mathematical, physical, or numerical gaps (broken invariants, element inversion / penetration risk, boundary condition leaks, spectral bias, unjustified claims)
-    2. Missing classical or neural baselines, Accuracy–Runtime Pareto gaps (including unamortized training/warmup costs), or stress tests (wild geometry, high stiffness/Re, long-horizon rollouts)
+    1. Mathematical, physical, algorithmic, or modeling gaps (unjustified claims, broken claimed invariants, boundary/conditioning leaks, rollout instability, data/generalization flaws)
+    2. Missing paradigm-matched baselines (strong neural/operator/generative baselines AND/OR GPU/C++ classical solvers as relevant to the claim), Accuracy–Runtime or compute/data tradeoffs, or stress tests (OOD regimes, wild geometry, long horizons)
     3. Visual, temporal, or narrative weaknesses
-    4. Whether the contribution is sufficient for a top venue (SIGGRAPH / TOG / JCP / CVPR / NeurIPS)
+    4. Whether the contribution is sufficient for a top venue (SIGGRAPH / TOG / JCP / CVPR / NeurIPS / ICLR) — judging each work fairly within its chosen paradigm (classical, hybrid, operator learning / learned surrogate, neural field / 3DGS / PINN, generative / RL physics, or general ML) without anti-ML or anti-classical bias
 
     === SCOPE LIMITS (these bound what you PROPOSE, never what you look for) ===
     Report anything that is actually wrong here — including a rare-looking case, if

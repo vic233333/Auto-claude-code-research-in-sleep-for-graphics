@@ -17,13 +17,13 @@
 - **Scenes / Geometries**: [1D/2D MMS + 3D scenes / Thingi10K / benchmarks, DoF counts]
 - **Hardware & Precision**: [GPU/CPU models, `fp32`/`fp64`, synchronized timing protocol, offline training/fit hours]
 
-### Experiment 1: [MMS Convergence & Physical Invariants]
+### Experiment 1: [Main Benchmark / Convergence / OOD Evaluation]
 [What you tested and why]
 
-| Method | Rel. $L_2$ Error | Energy Drift (%) | Inverted Elem. ($\det\mathbf{F}\le 0$) | `ms/step` (GPU) | Offline Fit/Train |
-|--------|------------------|------------------|----------------------------------------|-----------------|-------------------|
-| Classical GPU Ref | X.XXe-3 | X.XX% | 0 | XX.X | 0 |
-| **Ours** | **X.XXe-3** | **X.XX%** | **0** | **X.X** | X.Xh / Xs |
+| Method | Rel. $L_2$ / Primary Metric | OOD / Rollout or Energy Drift | `ms/step` (GPU) | Offline Train/Fit |
+|--------|-----------------------------|-------------------------------|-----------------|-------------------|
+| Strong Neural / Classical Baseline | X.XXe-3 | X.XX% | XX.X | X.Xh / 0 |
+| **Ours** | **X.XXe-3** | **X.XX%** | **X.X** | X.Xh / Xs |
 
 **Interpretation**: [What the numbers and visual rollouts show, including amortization break-even]
 

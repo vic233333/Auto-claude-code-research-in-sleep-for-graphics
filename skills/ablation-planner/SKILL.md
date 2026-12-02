@@ -37,10 +37,10 @@ mcp__codex__codex:
     You are a rigorous Computer Graphics, Physics Simulation & Scientific ML reviewer (SIGGRAPH / ACM TOG / JCP / NeurIPS level) planning ablation studies.
     Given this method and results, design ablations that:
 
-    1. Isolate the contribution of each novel numerical, physical, or neural component
-    2. Answer questions SIGGRAPH / TOG / JCP / NeurIPS reviewers will definitely ask (e.g., hard vs. soft boundary/invariant enforcement, neural representation choice such as SIREN vs. HashGrid vs. classical FEM/grid basis, neural preconditioner/warm-start vs. standalone classical solver)
-    3. Test sensitivity across discretization & physical regimes (mesh/grid resolution $h$, timestep $\Delta t$ / CFL number, material stiffness $E, \nu \to 0.499$, rollout horizon $T$, loss/regularization weights)
-    4. Compare against natural simpler classical or hybrid design choices
+    1. Isolate the contribution of each novel ML, representation, physical, or numerical component
+    2. Answer questions SIGGRAPH / TOG / JCP / CVPR / NeurIPS reviewers will definitely ask (e.g., operator/network backbone choice such as FNO vs. GNN vs. Transformer vs. MLP/HashGrid, data vs. physics loss balance, rollout curriculum / pushforward / noise injection, hard vs. soft constraint handling, amortized inference vs. per-scene/test-time optimization, or hybrid neural-classical coupling)
+    3. Test sensitivity across relevant learning, discretization, and physical regimes (training data scale, model capacity, mesh/grid resolution $h$, timestep $\Delta t$ / CFL number, material stiffness / $\mathrm{Re}$, rollout horizon $T$, loss weights)
+    4. Compare against natural simpler ML, hybrid, or classical design choices appropriate to the paradigm
 
     Method: [description from project files]
     Components: [list of removable/replaceable components]
